@@ -42,7 +42,7 @@ Source: `khaddo kuthi/Khaddo_Kuthi_Source/index.html` (colour, layout আর tex
 | Route | কী থাকবে |
 | --- | --- |
 | `/` | উপরের ১১টা section |
-| `/products?cat=&q=` | breadcrumb, category filter, search, popular chip, product grid, Load More |
+| `/products?cat=&price=&avail=&q=&sort=` | breadcrumb, category filter, search, popular chip, product grid, Load More |
 | `/product/[slug]` | ছবি, size, price, quantity, Add to bag, Buy now, description, storage, delivery ও return, related product |
 | `/checkout` | নাম, phone, ঠিকানা, জেলা, Cash on Delivery |
 
@@ -66,19 +66,21 @@ khaddo-kuthi/
 ## ৪. API contract (draft, colleague-এর সাথে মিলাতে হবে)
 
 ```ts
-type Category = { slug: string; name: string; image: string; count: number };
+type Category = { slug: string; name: string };
 
 type Product = {
+  id: number;            // বড় id মানে নতুন product
   slug: string;
-  name: string;          // বাংলা, pack size সহ
+  name: string;          // বাংলা, যেমন হলুদের গুঁড়ো
+  size: string;          // বাংলা, যেমন ৫০০ গ্রাম
+  nameEn: string;        // শুধু search-এর জন্য
   category: string;      // Category.slug
   price: number;         // টাকা
-  oldPrice?: number;
-  badge?: "Bestseller";  // "% off" হিসাব হবে price থেকে
-  images: string[];
-  description: string;
-  storage: string;
-  inStock: boolean;
+  oldPrice?: number;     // "% off" frontend হিসাব করে
+  grams: number;         // delivery charge-এর জন্য
+  image: string;
+  availability: "in-stock" | "pre-order" | "out-of-stock";
+  bestseller?: boolean;
 };
 
 type Order = {
@@ -87,10 +89,13 @@ type Order = {
 };
 ```
 
+- প্রতিটা size আলাদা product। একই জিনিসের size-গুলোর `name` এক।
+- Product কম (২৮টা), তাই `GET /products` একবারে সব দেবে, জনপ্রিয়গুলো আগে। Filter, search আর sort frontend করে। Product অনেক বাড়লে এটা backend-এ নেওয়া হবে।
+
 | Endpoint | কাজ |
 | --- | --- |
 | `GET /categories` | category list |
-| `GET /products?cat=&q=&page=` | product list |
+| `GET /products` | সব product |
 | `GET /products/{slug}` | একটা product |
 | `POST /orders` (প্রস্তাবিত) | order জমা |
 
@@ -111,7 +116,9 @@ type Order = {
 
 **ঠিক হয়েছে:**
 - Checkout page হবে (Cash on Delivery)।
-- Category ৭টা: Rice, Oil, Honey, Ghee, Lentils, Spices, Jaggery (গুড়)।
+- Category ৭টা: Rice & Atta, Oil, Honey, Ghee, Lentils, Spices, Jaggery (গুড়)।
+- UI শুধু English-এ, product name বাংলায়। বাং/EN toggle নেই।
+- Delivery charge আপাতত নমুনা দামে, free delivery বন্ধ।
 
 **বাকি:**
 

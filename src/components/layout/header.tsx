@@ -1,4 +1,5 @@
-import { ShoppingCart, UserRound } from "lucide-react";
+import { UserRound } from "lucide-react";
+import { CartButton } from "@/components/cart/cart-button";
 import {
   Popover,
   PopoverContent,
@@ -6,7 +7,6 @@ import {
 } from "@/components/ui/popover";
 import { getCategories } from "@/lib/api/categories";
 import { DesktopNav } from "./desktop-nav";
-import { IconButton } from "./icon-button";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { SearchDialog } from "./search-dialog";
@@ -26,23 +26,7 @@ export async function Header() {
           <div className="flex items-center sm:gap-1">
             <SearchDialog />
 
-            {/* Replaced by the cart drawer in phase 5. */}
-            <Popover>
-              <PopoverTrigger asChild>
-                <IconButton aria-label="Shopping bag, 0 items">
-                  <ShoppingCart />
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0 right-0 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-brand px-1 text-[11px] font-bold text-white"
-                  >
-                    0
-                  </span>
-                </IconButton>
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-56 rounded-2xl p-4">
-                Your bag is empty.
-              </PopoverContent>
-            </Popover>
+            <CartButton />
 
             <Popover>
               <PopoverTrigger className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-[#b5d59d] bg-[#f8fdf3] px-3 text-[13px] font-semibold text-brand-deep transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring sm:flex">

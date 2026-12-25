@@ -1,7 +1,7 @@
 import type { Category } from "@/types";
 
 export const mockCategories: Category[] = [
-  { slug: "rice", name: "Premium Rice" },
+  { slug: "rice", name: "Rice & Atta" },
   { slug: "oil", name: "Mustard Oil" },
   { slug: "honey", name: "Raw Honey" },
   { slug: "ghee", name: "Pure Ghee" },
