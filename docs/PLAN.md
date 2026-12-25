@@ -83,6 +83,9 @@ type Product = {
   bestseller?: boolean;
 };
 
+// GET /products/{slug} এগুলো বাড়তি দেবে
+type ProductDetails = Product & { description: string; storage: string };
+
 type Order = {
   name: string; phone: string; address: string; district: string;
   items: { slug: string; qty: number }[];   // দাম backend হিসাব করবে

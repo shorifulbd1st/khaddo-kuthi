@@ -2,7 +2,7 @@ import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonClass =
-  "grid h-full w-11 shrink-0 cursor-pointer place-items-center rounded-[inherit] transition-colors outline-none hover:bg-white/15 focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
+  "grid h-full w-11 shrink-0 cursor-pointer place-items-center rounded-[inherit] transition-colors outline-none hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50";
 
 export function QtyStepper({
   label,

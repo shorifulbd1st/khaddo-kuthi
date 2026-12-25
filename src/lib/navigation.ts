@@ -1,4 +1,5 @@
 export const SHOP_PATH = "/products";
+export const CHECKOUT_PATH = "/checkout";
 
 export const navLinks = [
   { label: "Home", href: "/" },

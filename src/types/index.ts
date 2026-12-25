@@ -20,3 +20,8 @@ export type Product = {
   availability: Availability;
   bestseller?: boolean;
 };
+
+export type ProductDetails = Product & {
+  description: string;
+  storage: string;
+};
