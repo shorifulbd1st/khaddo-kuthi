@@ -58,6 +58,7 @@
 }
 
 :root {
+  --header-height: 4.25rem;
   --background: #fdfdf9;
   --foreground: #172b1b;
   --card: #ffffff;
@@ -92,6 +93,12 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+
+@media (width >= 40rem) {
+  :root {
+    --header-height: 5.5rem;
+  }
+}
 
 @layer base {
   * {
