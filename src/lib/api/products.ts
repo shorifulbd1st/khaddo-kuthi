@@ -40,3 +40,9 @@ export async function getRelatedProducts(
     ...others.filter(({ category }) => category !== product.category),
   ].slice(0, limit);
 }
+
+export async function getBestSellers(limit = 10): Promise<Product[]> {
+  return mockProducts
+    .filter(({ availability }) => availability !== "out-of-stock")
+    .slice(0, limit);
+}

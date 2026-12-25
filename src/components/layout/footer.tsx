@@ -1,15 +1,12 @@
-import { ChevronRight, Mail, MapPin } from "lucide-react";
+import { ChevronRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
 import { getCategories } from "@/lib/api/categories";
 import { categoryHref, navLinks } from "@/lib/navigation";
+import { PHONE, PHONE_HREF, whatsappHref } from "@/lib/site";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
+import { PolicyNotice } from "./policy-notice";
 import { SocialIcons } from "./social-icons";
 
 const policies = ["Privacy Policy", "Terms of Service", "Refund Policy"];
@@ -99,12 +96,31 @@ export async function Footer() {
               Get updates on new products, special offers and natural food tips.
             </p>
             <NewsletterForm />
-            <ul className="mt-4 space-y-2 text-[#edf6e6]">
-              <li className="flex items-center gap-2">
-                <Mail aria-hidden="true" className="size-4 shrink-0" />
-                Contact details coming soon
+            <ul className="mt-4 text-[#edf6e6]">
+              <li>
+                <a
+                  href={PHONE_HREF}
+                  className="inline-flex min-h-9 items-center gap-2 rounded-sm outline-none hover:text-[#b1dd43] focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <Phone aria-hidden="true" className="size-4 shrink-0" />
+                  {PHONE}
+                </a>
               </li>
-              <li className="flex items-center gap-2">
+              <li>
+                <a
+                  href={whatsappHref()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-9 items-center gap-2 rounded-sm outline-none hover:text-[#b1dd43] focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <MessageCircle
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                  WhatsApp
+                </a>
+              </li>
+              <li className="flex min-h-9 items-center gap-2">
                 <MapPin aria-hidden="true" className="size-4 shrink-0" />
                 Bangladesh
               </li>
@@ -112,19 +128,15 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-x-6 gap-y-1 border-t border-white/20 py-3 text-center text-xs text-[#e8f1e2] md:flex-row md:justify-between">
+        <div className="flex flex-col items-center gap-x-6 gap-y-1 border-t border-white/20 pt-3 pb-20 text-center text-xs text-[#e8f1e2] md:flex-row md:justify-between md:pr-16 md:pb-3">
           <p>© {year} Khaddo Kuthi. All rights reserved.</p>
           <ul className="flex flex-wrap justify-center gap-x-4">
             {policies.map((policy) => (
               <li key={policy}>
-                <Popover>
-                  <PopoverTrigger className="min-h-9 cursor-pointer rounded-sm outline-none hover:text-[#b1dd43] focus-visible:ring-3 focus-visible:ring-ring">
-                    {policy}
-                  </PopoverTrigger>
-                  <PopoverContent side="top" className="w-60 rounded-2xl p-4">
-                    Our {policy.toLowerCase()} will be published before launch.
-                  </PopoverContent>
-                </Popover>
+                <PolicyNotice
+                  policy={policy}
+                  className="min-h-9 hover:text-[#b1dd43]"
+                />
               </li>
             ))}
           </ul>

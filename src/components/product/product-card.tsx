@@ -7,6 +7,7 @@ import {
 } from "@/lib/product";
 import type { Product } from "@/types";
 import { AddToBag } from "./add-to-bag";
+import { BuyNow } from "./buy-now";
 
 function badgeText(product: Product) {
   if (product.availability === "out-of-stock") return "Out of stock";
@@ -20,10 +21,12 @@ export function ProductCard({
   product,
   categoryName,
   preload = false,
+  buyNow = false,
 }: {
   product: Product;
   categoryName: string;
   preload?: boolean;
+  buyNow?: boolean;
 }) {
   const badge = badgeText(product);
   const discount = discountPercent(product);
@@ -83,8 +86,9 @@ export function ProductCard({
             </>
           )}
         </p>
-        <div className="relative z-10">
+        <div className="relative z-10 space-y-2">
           <AddToBag product={product} />
+          {buyNow && <BuyNow product={product} />}
         </div>
       </div>
     </article>

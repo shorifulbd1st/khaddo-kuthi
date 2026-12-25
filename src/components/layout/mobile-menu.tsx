@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, UserRound } from "lucide-react";
+import { Menu, MessageCircle, Phone, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -14,9 +14,13 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { categoryHref, navLinks } from "@/lib/navigation";
+import { PHONE_HREF, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types";
 import { IconButton } from "./icon-button";
+
+const contactClass =
+  "flex h-11 items-center justify-center gap-2 rounded-full border border-brand font-semibold text-brand outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring";
 
 export function MobileMenu({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
@@ -94,7 +98,22 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
           </ul>
         </nav>
 
-        <p className="mt-auto flex items-center gap-2 border-t px-6 py-4 text-muted-foreground sm:hidden">
+        <div className="mt-auto grid grid-cols-2 gap-2 border-t px-5 py-4">
+          <a href={PHONE_HREF} className={contactClass}>
+            <Phone aria-hidden="true" className="size-4" />
+            Call us
+          </a>
+          <a
+            href={whatsappHref()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={contactClass}
+          >
+            <MessageCircle aria-hidden="true" className="size-4" />
+            WhatsApp
+          </a>
+        </div>
+        <p className="flex items-center gap-2 border-t px-6 py-4 text-muted-foreground sm:hidden">
           <UserRound className="size-4.5" />
           Account
           <span className="ml-auto rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-brand-deep">

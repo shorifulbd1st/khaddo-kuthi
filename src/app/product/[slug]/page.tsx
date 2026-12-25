@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ProductAccordion } from "@/components/product/product-accordion";
 import { PurchasePanel } from "@/components/product/purchase-panel";
 import { RelatedProducts } from "@/components/product/related-products";
+import { Accordion } from "@/components/ui/accordion";
 import { getCategories } from "@/lib/api/categories";
 import {
   getProduct,
@@ -20,14 +20,13 @@ import {
   fullName,
   productHref,
 } from "@/lib/product";
+import { PHONE, PHONE_HREF } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 
 const promises = [
   { icon: Banknote, text: "Pay on delivery" },
   { icon: Truck, text: "Home delivery to all 64 districts" },
-  // Becomes a tel: link once there is a real number.
-  { icon: Phone, text: "Phone orders coming soon" },
 ];
 
 const schemaAvailability: Record<Product["availability"], string> = {
@@ -78,7 +77,7 @@ export default async function ProductPage({
   };
 
   return (
-    <main className="-mt-(--header-height) flex-1 bg-linear-to-b from-[#faf2e8] to-background to-[34rem] pt-(--header-height)">
+    <main className="flex-1 bg-linear-to-b from-[#faf2e8] to-background to-[34rem]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -207,10 +206,25 @@ export default async function ProductPage({
                   {text}
                 </li>
               ))}
+              <li>
+                <a
+                  href={PHONE_HREF}
+                  className="flex h-full flex-col items-center gap-2 rounded-2xl border bg-card px-1 py-3.5 text-center text-xs leading-snug text-muted-foreground outline-none hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  <Phone
+                    aria-hidden="true"
+                    strokeWidth={1.6}
+                    className="size-5 text-brand"
+                  />
+                  <span>Call {PHONE}</span>
+                </a>
+              </li>
             </ul>
 
             <div className="mt-2.5">
-              <ProductAccordion
+              <Accordion
+                name={`info-${product.slug}`}
+                firstOpen
                 items={[
                   { title: "How to store", text: product.storage },
                   {

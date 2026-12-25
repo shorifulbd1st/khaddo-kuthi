@@ -25,3 +25,12 @@ export type ProductDetails = Product & {
   description: string;
   storage: string;
 };
+
+export type OrderRequest = {
+  name: string;
+  phone: string;
+  district: string;
+  address: string;
+  note?: string;
+  items: { slug: string; qty: number }[]; // the backend works out the prices
+};

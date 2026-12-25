@@ -87,7 +87,7 @@ type Product = {
 type ProductDetails = Product & { description: string; storage: string };
 
 type Order = {
-  name: string; phone: string; address: string; district: string;
+  name: string; phone: string; address: string; district: string; note?: string;
   items: { slug: string; qty: number }[];   // দাম backend হিসাব করবে
 };
 ```
@@ -100,7 +100,7 @@ type Order = {
 | `GET /categories` | category list |
 | `GET /products` | সব product |
 | `GET /products/{slug}` | একটা product |
-| `POST /orders` (প্রস্তাবিত) | order জমা |
+| `POST /orders` | order জমা, উত্তরে `{ id }` |
 
 ## ৫. Phase plan
 
@@ -121,7 +121,9 @@ type Order = {
 - Checkout page হবে (Cash on Delivery)।
 - Category ৭টা: Rice & Atta, Oil, Honey, Ghee, Lentils, Spices, Jaggery (গুড়)।
 - UI শুধু English-এ, product name বাংলায়। বাং/EN toggle নেই।
-- Delivery charge আপাতত নমুনা দামে, free delivery বন্ধ।
+- Delivery charge আপাতত নমুনা দামে (`src/lib/delivery.ts`), free delivery বন্ধ।
+- Phone ও WhatsApp: `src/lib/site.ts`।
+- Home-এর ক্রম: Banner, Featured Categories, Best Selling, Our Impact, Popular Products, About, CTA, Testimonials, FAQ।
 
 **বাকি:**
 
@@ -135,4 +137,6 @@ type Order = {
 
 - Reference site থেকে নেওয়া ছবি বদলে নিজের product photo।
 - নমুনা testimonial সরিয়ে আসল review, না থাকলে section বন্ধ।
-- আসল phone, email, social link, FAQ-এর উত্তর আর policy page।
+- আসল delivery charge (`src/lib/delivery.ts`)।
+- Backend যুক্ত করে `src/lib/api/orders.ts`-এ `ORDERS_ARE_LIVE` চালু করা। তার আগে order জমা হয় না।
+- Social link, FAQ-এর উত্তর আর policy page।

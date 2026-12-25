@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { Hind_Siliguri, Inter, Playfair_Display } from "next/font/google";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { CartTab } from "@/components/cart/cart-tab";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -37,6 +40,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <Footer />
+        <CartTab />
+        <CartDrawer />
+        <WhatsAppButton />
       </body>
     </html>
   );

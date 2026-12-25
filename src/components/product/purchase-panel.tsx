@@ -57,6 +57,7 @@ export function PurchasePanel({ product }: { product: Product }) {
     return () => {
       buttonsObserver.disconnect();
       footerObserver.disconnect();
+      setShowBar(false);
     };
   }, []);
 
@@ -129,6 +130,7 @@ export function PurchasePanel({ product }: { product: Product }) {
 
       <div
         inert={!showBar}
+        data-phone-bar={showBar || undefined}
         className={cn(
           "fixed inset-x-0 bottom-0 z-30 flex items-center gap-4 border-t bg-background/95 px-4.5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_#233c1114] backdrop-blur-md transition-[translate,visibility] duration-200 md:hidden",
           !showBar && "invisible translate-y-full",

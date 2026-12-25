@@ -58,7 +58,7 @@
 }
 
 :root {
-  --header-height: 4.25rem;
+  --header-height: 4rem;
   --background: #fdfdf9;
   --foreground: #172b1b;
   --card: #ffffff;
@@ -96,7 +96,7 @@
 
 @media (width >= 40rem) {
   :root {
-    --header-height: 5.5rem;
+    --header-height: 5rem;
   }
 }
 
@@ -115,5 +115,57 @@
   h2,
   h3 {
     @apply font-heading;
+  }
+}
+
+@layer components {
+  /* Two identical halves, so moving by one half loops without a jump. */
+  .marquee-track {
+    animation: marquee 45s linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track,
+  .marquee[data-paused] .marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* Fades sections in while scrolling, in browsers that support it. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Lifts the chat button above the phone "Add to bag" bar. */
+@media (width < 48rem) {
+  body:has([data-phone-bar]) [data-floating-chat] {
+    bottom: 5.75rem;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
