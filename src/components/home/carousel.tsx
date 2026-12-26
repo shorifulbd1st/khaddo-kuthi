@@ -1,7 +1,6 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const arrowClass =
@@ -29,18 +28,14 @@ function stepOf(list: HTMLUListElement) {
 export function Carousel({
   label,
   heading,
-  text,
-  link,
   itemName = "products",
   autoPlay = false,
   dots = false,
   children,
 }: {
   label: string;
-  /** Puts a title on the left, with the link and arrows on the right. */
+  /** Puts a title on the left, with the arrows on the right. */
   heading?: ReactNode;
-  text?: string;
-  link?: { label: string; href: string };
   itemName?: string;
   autoPlay?: boolean;
   dots?: boolean;
@@ -130,23 +125,7 @@ export function Carousel({
     >
       {heading ? (
         <div className="mb-3 flex items-end justify-between gap-4 sm:mb-4">
-          <div>
-            {heading}
-            {text && (
-              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
-            )}
-          </div>
-          <div className="flex shrink-0 items-center gap-4">
-            {link && (
-              <Link
-                href={link.href}
-                aria-label={`${link.label}: ${label}`}
-                className="inline-flex items-center gap-1.5 border-b border-brand-deep pb-0.5 text-sm font-medium text-brand-deep outline-none hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
-              >
-                {link.label}
-                <ArrowRight aria-hidden="true" className="size-3.5" />
-              </Link>
-            )}
+          {heading}
             {!(edges.start && edges.end) && (
               <div className="hidden gap-2 lg:flex">
                 <button
@@ -169,7 +148,6 @@ export function Carousel({
                 </button>
               </div>
             )}
-          </div>
         </div>
       ) : (
         <button

@@ -1,7 +1,5 @@
 import { ProductCard } from "@/components/product/product-card";
-import { categoryHref } from "@/lib/navigation";
 import type { Category, Product } from "@/types";
-import { Carousel, carouselItem } from "./carousel";
 
 /** Small categories share a shelf so that every row looks full. */
 const shelves = [
@@ -29,29 +27,27 @@ export function PopularProducts({
         );
         if (items.length === 0) return null;
         return (
-          <Carousel
-            key={shelf.title}
-            label={shelf.title}
-            heading={
-              <h3 className="text-2xl font-bold text-brand-deep sm:text-[26px]">
-                {shelf.title}
-              </h3>
-            }
-            text={`${items.length} products`}
-            link={{
-              label: "View all",
-              href: categoryHref(shelf.categories.join(",")),
-            }}
-          >
-            {items.map((product) => (
-              <li key={product.slug} className={carouselItem}>
-                <ProductCard
-                  product={product}
-                  categoryName={names.get(product.category) ?? ""}
-                />
-              </li>
-            ))}
-          </Carousel>
+          <div key={shelf.title}>
+            <h3 className="text-2xl font-bold text-brand-deep sm:text-[26px]">
+              {shelf.title}
+            </h3>
+            <p className="mt-1 mb-3 text-sm text-muted-foreground sm:mb-4">
+              {items.length} products
+            </p>
+            <ul
+              aria-label={shelf.title}
+              className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-5"
+            >
+              {items.map((product) => (
+                <li key={product.slug}>
+                  <ProductCard
+                    product={product}
+                    categoryName={names.get(product.category) ?? ""}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
         );
       })}
     </div>

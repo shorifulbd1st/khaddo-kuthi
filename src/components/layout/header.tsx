@@ -11,11 +11,11 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-40 h-(--header-height) shrink-0 border-b border-[#d9e4d0] bg-[#f2f6ee]/90 text-[#16301f] backdrop-blur-md">
-      <div className="page-container flex h-full items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <DesktopNav categories={categories} />
+      <div className="page-container flex h-full items-center justify-between gap-3 lg:gap-8">
         <Logo />
+        <DesktopNav categories={categories} />
 
-        <div className="flex items-center justify-end gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center gap-1 sm:gap-2">
           <a
             href={PHONE_HREF}
             aria-label={`Call ${PHONE}`}

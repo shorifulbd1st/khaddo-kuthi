@@ -7,7 +7,6 @@ import { Section, SectionHeading } from "@/components/home/section";
 import { ProductCard } from "@/components/product/product-card";
 import { getCategories } from "@/lib/api/categories";
 import { getBestSellers, getProducts } from "@/lib/api/products";
-import { SHOP_PATH } from "@/lib/navigation";
 
 export default async function Home() {
   const [categories, products, bestSellers] = await Promise.all([
@@ -42,7 +41,6 @@ export default async function Home() {
               Best Selling Products
             </h2>
           }
-          link={{ label: "View all", href: SHOP_PATH }}
         >
           {bestSellers.map((product) => (
             <li key={product.slug} className={carouselItem}>
