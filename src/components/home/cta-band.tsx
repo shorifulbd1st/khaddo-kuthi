@@ -1,9 +1,10 @@
-import { ArrowRight, MessageCircle, Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { SHOP_PATH } from "@/lib/navigation";
 import { PHONE_HREF, whatsappHref } from "@/lib/site";
 import { Section } from "./section";
+import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
 
 const pill =
   "flex h-12 items-center justify-center gap-2 rounded-full px-5.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
@@ -62,7 +63,7 @@ export function CtaBand() {
             rel="noopener noreferrer"
             className={`${pill} ${outline}`}
           >
-            <MessageCircle aria-hidden="true" className="size-4" />
+            <WhatsAppIcon className="size-4" />
             WhatsApp
           </a>
         </div>

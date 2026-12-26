@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, MessageCircle, Phone, UserRound } from "lucide-react";
+import { Menu, Phone, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -18,6 +18,7 @@ import { PHONE_HREF, whatsappHref } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import type { Category } from "@/types";
 import { IconButton } from "./icon-button";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 const contactClass =
   "flex h-11 items-center justify-center gap-2 rounded-full border border-brand font-semibold text-brand outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring";
@@ -109,7 +110,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
             rel="noopener noreferrer"
             className={contactClass}
           >
-            <MessageCircle aria-hidden="true" className="size-4" />
+            <WhatsAppIcon className="size-4" />
             WhatsApp
           </a>
         </div>

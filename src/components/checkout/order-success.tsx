@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, MessageCircle, Phone } from "lucide-react";
+import { Check, Phone } from "lucide-react";
 import Link from "next/link";
 import { ORDERS_ARE_LIVE } from "@/lib/api/orders";
 import { SHOP_PATH } from "@/lib/navigation";
@@ -8,6 +8,7 @@ import { orderMessage, useLastOrder } from "@/lib/order-store";
 import { formatPrice, fullName } from "@/lib/product";
 import { PHONE, PHONE_HREF, whatsappHref } from "@/lib/site";
 import { useHydrated } from "@/lib/use-hydrated";
+import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
 
 const pill =
   "flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
@@ -99,7 +100,7 @@ export function OrderSuccess() {
           rel="noopener noreferrer"
           className={`${pill} bg-brand text-white hover:bg-brand-deep`}
         >
-          <MessageCircle aria-hidden="true" className="size-4.5" />
+          <WhatsAppIcon className="size-4.5" />
           Send on WhatsApp
         </a>
         <a

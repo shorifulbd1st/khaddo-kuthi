@@ -1,4 +1,4 @@
-import { ChevronRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ChevronRight, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/api/categories";
@@ -8,6 +8,7 @@ import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
 import { PolicyNotice } from "./policy-notice";
 import { SocialIcons } from "./social-icons";
+import { WhatsAppIcon } from "./whatsapp-icon";
 
 const policies = ["Privacy Policy", "Terms of Service", "Refund Policy"];
 
@@ -113,10 +114,7 @@ export async function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-9 items-center gap-2 rounded-sm outline-none hover:text-[#b1dd43] focus-visible:ring-3 focus-visible:ring-ring"
                 >
-                  <MessageCircle
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                  />
+                  <WhatsAppIcon className="size-4 shrink-0" />
                   WhatsApp
                 </a>
               </li>
