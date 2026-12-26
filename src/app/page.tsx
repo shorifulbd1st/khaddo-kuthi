@@ -1,11 +1,9 @@
 import { Banner } from "@/components/home/banner";
 import { Carousel, carouselItem } from "@/components/home/carousel";
 import { CategoryMarquee } from "@/components/home/category-marquee";
-import { CtaBand } from "@/components/home/cta-band";
 import { Faq } from "@/components/home/faq";
 import { PopularProducts } from "@/components/home/popular-products";
 import { Section, SectionHeading } from "@/components/home/section";
-import { Testimonials } from "@/components/home/testimonials";
 import { ProductCard } from "@/components/product/product-card";
 import { getCategories } from "@/lib/api/categories";
 import { getBestSellers, getProducts } from "@/lib/api/products";
@@ -66,8 +64,6 @@ export default async function Home() {
         <PopularProducts products={products} categories={categories} />
       </Section>
 
-      <CtaBand />
-      <Testimonials />
       <Faq />
     </main>
   );

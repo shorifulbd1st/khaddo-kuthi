@@ -106,7 +106,7 @@
 
 @media (width >= 40rem) {
   :root {
-    --header-height: 5rem;
+    --header-height: 4.5rem;
     --gutter: 2rem;
   }
 }

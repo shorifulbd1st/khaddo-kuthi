@@ -1,13 +1,7 @@
-import { UserRound } from "lucide-react";
-import { CartButton } from "@/components/cart/cart-button";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+import { Phone } from "lucide-react";
 import { getCategories } from "@/lib/api/categories";
+import { PHONE, PHONE_HREF } from "@/lib/site";
 import { DesktopNav } from "./desktop-nav";
-import { HeaderShell } from "./header-shell";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { SearchDialog } from "./search-dialog";
@@ -16,37 +10,26 @@ export async function Header() {
   const categories = await getCategories();
 
   return (
-    <HeaderShell>
-      <div className="page-container relative flex h-full items-center justify-between gap-1.5 sm:gap-3 xl:gap-5">
-        <Logo className="text-white" />
+    <header className="sticky top-0 z-40 h-(--header-height) shrink-0 border-b border-[#d9e4d0] bg-[#f2f6ee]/90 text-[#16301f] backdrop-blur-md">
+      <div className="page-container flex h-full items-center justify-between gap-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <DesktopNav categories={categories} />
+        <Logo />
 
-        <div className="relative isolate flex items-center justify-between gap-3 p-1 text-white transition-[color,padding] duration-500 ease-out group-data-scrolled/header:text-brand-deep sm:px-2 sm:py-1 lg:flex-1 lg:pr-0 lg:pl-5 lg:group-data-scrolled/header:pr-3">
-          {/* The white pill fades in behind the links once the page is scrolled. */}
-          <span
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 rounded-[18px] bg-linear-105 from-white to-[#eaf5e0] opacity-0 transition duration-500 ease-out group-data-scrolled/header:scale-100 group-data-scrolled/header:opacity-100 motion-safe:scale-x-95 motion-safe:scale-y-75 motion-safe:group-data-scrolled/header:scale-100 sm:rounded-3xl"
-          />
-          <DesktopNav categories={categories} />
-
-          <div className="flex items-center sm:gap-1">
-            <SearchDialog />
-
-            <CartButton />
-
-            <Popover>
-              <PopoverTrigger className="hidden h-9 cursor-pointer items-center gap-1.5 rounded-full border border-current/35 px-3 text-[13px] font-semibold transition-[background-color] outline-none hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-ring sm:flex">
-                <UserRound className="size-4" />
-                Account
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-60 rounded-2xl p-4">
-                Customer accounts are coming soon.
-              </PopoverContent>
-            </Popover>
-
-            <MobileMenu categories={categories} />
-          </div>
+        <div className="flex items-center justify-end gap-1 sm:gap-2">
+          <a
+            href={PHONE_HREF}
+            aria-label={`Call ${PHONE}`}
+            className="flex items-center gap-2 rounded-full border border-[#2e7d32]/30 p-1 text-sm font-medium transition-colors outline-none hover:bg-[#d8ecd0]/60 focus-visible:ring-3 focus-visible:ring-ring sm:pr-3.5"
+          >
+            <span className="grid size-8 place-items-center rounded-full bg-[#d8ecd0] text-[#2e7d32]">
+              <Phone aria-hidden="true" className="size-4" />
+            </span>
+            <span className="hidden sm:inline">{PHONE}</span>
+          </a>
+          <SearchDialog />
+          <MobileMenu categories={categories} />
         </div>
       </div>
-    </HeaderShell>
+    </header>
   );
 }

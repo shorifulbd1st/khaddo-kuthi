@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Phone, UserRound } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -114,13 +114,6 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
             WhatsApp
           </a>
         </div>
-        <p className="flex items-center gap-2 border-t px-6 py-4 text-muted-foreground sm:hidden">
-          <UserRound className="size-4.5" />
-          Account
-          <span className="ml-auto rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-brand-deep">
-            Coming soon
-          </span>
-        </p>
       </SheetContent>
     </Sheet>
   );

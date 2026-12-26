@@ -4,6 +4,10 @@ export const CHECKOUT_PATH = "/checkout";
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Our Products", href: SHOP_PATH },
+];
+
+export const footerLinks = [
+  ...navLinks,
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },
 ];

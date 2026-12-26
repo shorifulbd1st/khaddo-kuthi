@@ -2,7 +2,7 @@ import { ChevronRight, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/api/categories";
-import { categoryHref, navLinks } from "@/lib/navigation";
+import { categoryHref, footerLinks } from "@/lib/navigation";
 import { PHONE, PHONE_HREF, whatsappHref } from "@/lib/site";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
@@ -72,7 +72,7 @@ export async function Footer() {
       <div className="page-container pt-9 sm:pt-12">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 pb-8 md:gap-x-8 lg:grid-cols-[1.25fr_.8fr_.9fr_1.4fr]">
           <div className="col-span-2 md:col-span-1">
-            <Logo className="text-white" />
+            <Logo light />
             <p className="mt-3 max-w-sm leading-relaxed text-[#edf6e6]">
               Natural food inspired by Bangladesh. Bringing the goodness of our
               land to your table, with care for people and nature.
@@ -82,7 +82,7 @@ export async function Footer() {
             </div>
           </div>
 
-          <FooterLinks title="Quick Links" links={navLinks} />
+          <FooterLinks title="Quick Links" links={footerLinks} />
           <FooterLinks
             title="Categories"
             links={categories.map(({ slug, name }) => ({

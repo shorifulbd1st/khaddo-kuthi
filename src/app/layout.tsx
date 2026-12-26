@@ -4,6 +4,7 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 import { CartTab } from "@/components/cart/cart-tab";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${geist.variable} ${bengali.variable} h-full antialiased`}
     >
       <body className="isolate flex min-h-full flex-col">
+        <TopBar />
         <Header />
         {children}
         <Footer />

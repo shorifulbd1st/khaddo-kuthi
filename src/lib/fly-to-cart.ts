@@ -5,7 +5,7 @@ const SIZE = 150;
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Makes the bag tab and the header count jump. */
+/** Makes the bag tab jump. */
 export function bumpCart() {
   if (reducedMotion()) return;
   for (const element of document.querySelectorAll("[data-cart-bump]")) {

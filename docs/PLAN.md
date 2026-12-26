@@ -15,7 +15,7 @@ Source: `khaddo kuthi/Khaddo_Kuthi_Source/index.html` (colour, layout আর tex
 
 | ক্রম | Section | Component | মূল behaviour |
 | --- | --- | --- | --- |
-| 1 | Header | `Header`, `MobileMenu` | glass pill nav, search, cart count, Account |
+| 1 | Header | `Header`, `MobileMenu` | top bar, pill nav (Home, Our Products), logo মাঝে, phone, search |
 | 2 | Hero | `Hero` | ২টা CTA, mobile-এ text উপরে ও ছবি নিচে |
 | 3 | Trust bar | `TrustBar` | desktop ৪ column, mobile ২ column |
 | 4 | About | `About` | ছবি + text + ৩টা feature card |
@@ -123,7 +123,7 @@ type Order = {
 - Site English-এ, product name বাংলায়, weight English-এ bracket-এর মধ্যে, যেমন খাঁটি ঘি (500 g)। বাং/EN toggle নেই।
 - Delivery charge আপাতত নমুনা দামে (`src/lib/delivery.ts`), free delivery বন্ধ।
 - Phone ও WhatsApp: `src/lib/site.ts`।
-- Home-এর ক্রম: Banner, Shop by Category, Best Selling, Popular Products (category অনুযায়ী row), CTA, Testimonials, FAQ।
+- Home-এর ক্রম: Banner, Shop by Category, Best Selling, Popular Products (category অনুযায়ী row), FAQ।
 
 **বাকি:**
 

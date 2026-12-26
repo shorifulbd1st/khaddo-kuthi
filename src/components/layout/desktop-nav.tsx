@@ -18,18 +18,24 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
 
   return (
     <nav aria-label="Main navigation" className="hidden lg:block">
-      <ul className="flex items-center gap-3.5 text-[13px] font-semibold xl:gap-6 xl:text-sm">
+      <ul className="inline-flex items-center gap-1 rounded-full border border-[#d9e4d0] bg-[#fbfdf8]/70 p-1 text-[15px] text-[#3f5747]">
         {navLinks.map(({ label, href }) => {
           const active = pathname === href;
           return (
-            <li key={href} className="flex items-center">
+            <li
+              key={href}
+              className={cn(
+                "flex items-center rounded-full transition-colors hover:bg-[#d8ecd0]/60",
+                active && "bg-[#d8ecd0] text-[#16301f] hover:bg-[#d8ecd0]",
+                href === SHOP_PATH && "pr-2",
+              )}
+            >
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "border-b-2 border-transparent py-2 whitespace-nowrap transition-[border-color] outline-none hover:border-current/40 focus-visible:ring-3 focus-visible:ring-ring",
-                  active &&
-                    "border-brand-lime hover:border-brand-lime group-data-scrolled/header:border-[#6da733]",
+                  "rounded-full py-2 pl-4 whitespace-nowrap outline-none focus-visible:ring-3 focus-visible:ring-ring",
+                  href === SHOP_PATH ? "pr-1" : "pr-4",
                 )}
               >
                 {label}
