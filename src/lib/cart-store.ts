@@ -55,8 +55,8 @@ export const useCart = create<CartState>()(
     }),
     {
       name: "khaddo-kuthi-cart",
-      // Version 1 saved Bangla product names; those bags start empty.
-      version: 2,
+      // Older versions saved other product names; those bags start empty.
+      version: 3,
       migrate: () => ({ lines: [] }),
       storage: createJSONStorage(() => safeStorage("localStorage")),
     },

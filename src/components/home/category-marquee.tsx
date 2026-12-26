@@ -14,23 +14,23 @@ export function CategoryMarquee({ tiles }: { tiles: Category[] }) {
           {COPIES.map((copy) => (
             <ul key={copy} aria-hidden={copy > 0} className="flex">
               {tiles.map(({ slug, name, image }) => (
-                <li key={slug} className="w-36 shrink-0 px-2.5 sm:w-50 sm:px-4">
+                <li key={slug} className="w-28 shrink-0 sm:w-40">
                   <Link
                     href={categoryHref(slug)}
                     // Only the first copy is reachable by keyboard and screen reader.
                     tabIndex={copy > 0 ? -1 : undefined}
                     className="group block rounded-2xl text-center outline-none"
                   >
-                    <span className="mx-auto block aspect-square overflow-hidden rounded-full bg-[#e6efd8] group-focus-visible:ring-3 group-focus-visible:ring-ring">
+                    <span className="mx-auto block size-20 rounded-full bg-[#e3eddb] transition-colors group-hover:bg-[#d6e6ca] sm:size-29 group-focus-visible:ring-3 group-focus-visible:ring-ring">
                       <Image
                         src={image}
                         alt=""
-                        width={168}
-                        height={168}
-                        className="size-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-105"
+                        width={116}
+                        height={116}
+                        className="size-full transition-transform duration-300 ease-out motion-safe:group-hover:scale-105"
                       />
                     </span>
-                    <span className="mt-3 block text-sm font-medium group-hover:text-brand sm:text-base">
+                    <span className="mt-2.5 block text-[13px] font-semibold group-hover:text-brand sm:text-[15px]">
                       {name}
                     </span>
                   </Link>

@@ -39,7 +39,7 @@ export function SectionHeading({
   text?: string;
 }) {
   return (
-    <div className="relative mb-6 text-center sm:mb-8">
+    <div className="relative mb-5 text-center sm:mb-7">
       {eyebrow && (
         <p className="mb-1 flex items-center justify-center gap-2 text-[15px] font-semibold text-[#377c1b] before:h-px before:w-6 before:bg-[#a9c68e] after:h-px after:w-6 after:bg-[#a9c68e] sm:gap-3 sm:text-base sm:before:w-12 sm:after:w-12">
           <Leaf aria-hidden="true" className={leafClass} />
@@ -47,7 +47,7 @@ export function SectionHeading({
           <Leaf aria-hidden="true" className={leafClass} />
         </p>
       )}
-      <h2 className="text-3xl font-semibold text-balance text-brand-deep sm:text-4xl lg:text-[40px]">
+      <h2 className="text-3xl font-bold text-balance text-brand-deep sm:text-4xl">
         {title}
       </h2>
       {text && (

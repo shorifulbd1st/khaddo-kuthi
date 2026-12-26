@@ -139,7 +139,8 @@ export default async function ProductPage({
             </div>
 
             <h1
-              className="mt-3 text-3xl leading-snug font-semibold text-brand-deep sm:text-4xl sm:leading-snug"
+              lang="bn"
+              className="mt-3 text-3xl leading-snug font-bold text-brand-deep sm:text-4xl sm:leading-snug"
             >
               {fullName(product)}
             </h1>

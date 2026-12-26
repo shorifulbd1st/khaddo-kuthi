@@ -1,4 +1,4 @@
-// Sample copy, written for development. Descriptions are keyed by Product.name
+// Sample copy, written for development. Descriptions are keyed by Product.nameEn
 // because every pack size of an item shares one text.
 export const mockDescriptions: Record<string, string> = {
   "Chinigura Aromatic Rice":

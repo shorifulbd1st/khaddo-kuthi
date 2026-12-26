@@ -41,7 +41,7 @@ export function ShopSearch({
         send();
         inputRef.current?.blur(); // hides the phone keyboard
       }}
-      className="relative w-full sm:w-auto sm:flex-1 lg:w-72 lg:flex-none"
+      className="relative w-full sm:w-auto sm:flex-1 lg:w-105 lg:flex-none"
     >
       <Search
         aria-hidden="true"

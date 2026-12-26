@@ -27,7 +27,7 @@ async function ShopSection({
 
 export default function ProductsPage({ searchParams }: PageProps<"/products">) {
   return (
-    <main className="page-container flex-1 pt-6 pb-16 sm:pb-20">
+    <main className="page-container flex-1 pb-16 sm:pb-20">
       <Suspense fallback={<ShopSkeleton />}>
         <ShopSection searchParams={searchParams} />
       </Suspense>

@@ -39,6 +39,10 @@ function updateUrl(
   const url = search ? `?${search}` : window.location.pathname;
   if (history === "push") window.history.pushState(null, "", url);
   else window.history.replaceState(null, "", url);
+
+  // The tools stay on screen, so a new list has to start from its top again.
+  // 96px is about where the title has just scrolled away.
+  if (!("show" in changes) && window.scrollY > 96) window.scrollTo({ top: 0 });
 }
 
 function setFilters(filters: Filters) {
@@ -80,56 +84,25 @@ export function Shop({
 
   return (
     <>
-      <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href="/" className="hover:text-brand">
-              Home
-            </Link>
-          </li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="text-foreground">
-            All products
-          </li>
-        </ol>
-      </nav>
-      <h1 className="mt-3 text-3xl font-semibold text-brand-deep sm:text-4xl">
-        All products
-      </h1>
+      <nav aria-label="Breadcrumb" className="pt-5 text-sm text-muted-foreground">
+          <ol className="flex flex-wrap items-center gap-2">
+            <li>
+              <Link href="/" className="hover:text-brand">
+                Home
+              </Link>
+            </li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" className="text-foreground">
+              All products
+            </li>
+          </ol>
+        </nav>
+        <h1 className="mt-2 text-3xl font-bold text-brand-deep sm:text-4xl">
+          All products
+        </h1>
 
-      <div className="mt-6 gap-8 lg:grid lg:grid-cols-[210px_1fr] xl:gap-10">
-        <aside aria-label="Filters" className="hidden lg:block">
-          <div className="sticky top-(--header-height) -ml-1 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto pr-2 pb-4 pl-1">
-            <div className="flex h-11 items-center justify-between border-b">
-              <h2 className="font-sans font-semibold">Filters</h2>
-              {countFilters(filters) > 0 && (
-                <button
-                  type="button"
-                  onClick={() => setFilters(noFilters)}
-                  className="cursor-pointer rounded-sm text-sm text-brand underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-ring"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-            <FilterFields
-              products={products}
-              categories={categories}
-              filters={filters}
-              onToggle={(group, value) =>
-                setFilters(toggleFilter(filters, group, value))
-              }
-            />
-          </div>
-        </aside>
-
-        <section aria-label="Products" className="min-w-0">
-          <div className="flex flex-col-reverse gap-3 lg:flex-row lg:items-center">
-            <p role="status" className="shrink-0 text-sm text-muted-foreground">
-              {results.length} {results.length === 1 ? "product" : "products"}
-              {query && ` for “${query}”`}
-            </p>
-            <div className="flex flex-wrap items-center gap-2.5 lg:ml-auto lg:flex-nowrap">
+      {/* Only search and sort stay under the header while the products scroll. */}
+      <div className="sticky top-(--header-height) z-20 mt-3 flex min-h-(--shop-bar-height) flex-wrap content-center items-center gap-2.5 border-b page-bleed bg-background py-3.5 lg:mx-0 lg:px-0">
               <ShopSearch
                 query={query}
                 onSearch={(q) => updateUrl({ q }, "replace")}
@@ -166,9 +139,40 @@ export function Shop({
                   ))}
                 </select>
               </div>
+      </div>
+
+      <div className="gap-8 lg:grid lg:grid-cols-[236px_1fr] xl:gap-12">
+        <aside aria-label="Filters" className="hidden lg:block">
+          <div className="sticky top-[calc(var(--header-height)+var(--shop-bar-height))] -ml-1 max-h-[calc(100dvh-var(--header-height)-var(--shop-bar-height))] overflow-y-auto pt-2.5 pr-1 pb-4 pl-1">
+            <div className="flex h-11 items-center justify-between border-b">
+              <h2 className="font-sans font-semibold">Filters</h2>
+              {countFilters(filters) > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setFilters(noFilters)}
+                  className="cursor-pointer rounded-sm text-sm text-brand underline underline-offset-3 outline-none focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  Clear
+                </button>
+              )}
             </div>
+            <FilterFields
+              products={products}
+              categories={categories}
+              filters={filters}
+              onToggle={(group, value) =>
+                setFilters(toggleFilter(filters, group, value))
+              }
+            />
           </div>
-          <div className="mt-3 mb-4 flex flex-wrap items-center gap-2 empty:mt-0">
+        </aside>
+
+        <section aria-label="Products" className="min-w-0">
+          <div className="flex min-h-17 flex-wrap items-center gap-2 py-4">
+            <p role="status" className="mr-2 text-sm text-muted-foreground">
+              {results.length} {results.length === 1 ? "product" : "products"}
+              {query && ` for “${query}”`}
+            </p>
             {chips.map(({ group, value, label }) => (
               <button
                 key={`${group}-${value}`}

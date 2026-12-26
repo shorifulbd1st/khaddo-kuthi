@@ -30,7 +30,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="Our Products"
           title="Shop by Category"
-          text="A curated range of natural food inspired by Bangladesh."
+          text="Pick a category to see everything in it."
         />
         <CategoryMarquee tiles={tiles} />
       </Section>
@@ -40,7 +40,7 @@ export default async function Home() {
           label="Best selling products"
           autoPlay
           heading={
-            <h2 className="text-3xl font-semibold text-brand-deep sm:text-4xl">
+            <h2 className="text-3xl font-bold text-brand-deep sm:text-4xl">
               Best Selling Products
             </h2>
           }
@@ -61,7 +61,7 @@ export default async function Home() {
         <SectionHeading
           eyebrow="Best from Our Categories"
           title="Popular Products"
-          text="Discover familiar favorites and bring a little nature to your table."
+          text="Honey, ghee, spices, rice and jaggery for the everyday kitchen."
         />
         <PopularProducts products={products} categories={categories} />
       </Section>

@@ -5,8 +5,8 @@ export function formatPrice(taka: number) {
 }
 
 export function fullName(product: Pick<Product, "name" | "size">) {
-  // Non-breaking spaces keep "500 g" on one line.
-  return `${product.name} ${product.size.replaceAll(" ", "\u00a0")}`;
+  // Non-breaking spaces keep "(500 g)" on one line.
+  return `${product.name} (${product.size.replaceAll(" ", "\u00a0")})`;
 }
 
 export function productHref(slug: string) {

@@ -36,7 +36,6 @@ export function Testimonials() {
     <Section id="testimonials">
       <SectionHeading
         title="What Our Customers Say"
-        text="What a little natural goodness can mean to everyday life."
       />
       <Carousel label="Customer reviews" itemName="reviews" autoPlay dots>
         {reviews.map(({ initials, name, text }) => (

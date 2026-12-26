@@ -37,11 +37,11 @@ export function CtaBand() {
           className="pointer-events-none absolute -right-10 -bottom-9 -z-10 h-auto w-28 -scale-x-100 rotate-15 sm:w-42"
         />
         <div>
-          <h2 className="text-3xl font-semibold text-balance sm:text-4xl">
-            Bring Pure Nature to Your Table
+          <h2 className="text-3xl font-bold text-balance sm:text-4xl">
+            Not sure what to order?
           </h2>
           <p className="mt-2 text-[#e6f1dc]">
-            Discover the natural flavors and food traditions of Bangladesh.
+            Call or message us and we will help you choose. You pay when it arrives.
           </p>
         </div>
         <div className="mx-auto mt-6 grid max-w-sm gap-2.5 sm:flex sm:max-w-none sm:justify-center lg:mx-0 lg:mt-0 lg:shrink-0">

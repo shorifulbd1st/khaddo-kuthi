@@ -4,22 +4,22 @@ export const mockCategories: Category[] = [
   {
     slug: "rice",
     name: "Rice & Atta",
-    image: "/images/rice.webp",
+    image: "/images/categories/rice.webp",
   },
   {
     slug: "oil",
     name: "Mustard Oil",
-    image: "/images/oil.webp",
+    image: "/images/categories/oil.webp",
   },
   {
     slug: "honey",
     name: "Raw Honey",
-    image: "/images/honey.webp",
+    image: "/images/categories/honey.webp",
   },
   {
     slug: "ghee",
     name: "Pure Ghee",
-    image: "/images/ghee.webp",
+    image: "/images/categories/ghee.webp",
   },
   {
     slug: "lentils",

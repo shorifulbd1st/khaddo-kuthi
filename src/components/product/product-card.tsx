@@ -52,7 +52,10 @@ export function ProductCard({
         <p className="truncate text-[11px] font-semibold tracking-wider text-brand uppercase">
           {categoryName}
         </p>
-        <h3 className="mt-1 font-sans text-[15px] leading-snug font-semibold text-pretty">
+        <h3
+          lang="bn"
+          className="mt-1 font-sans text-[15px] leading-normal font-semibold tracking-normal text-pretty"
+        >
           {/* The link covers the whole card; the bag button sits above it. */}
           <Link
             href={productHref(product.slug)}
@@ -62,7 +65,7 @@ export function ProductCard({
           </Link>
         </h3>
         <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1.5 pb-2.5">
-          <span className="text-lg font-bold text-brand-deep">
+          <span className="text-lg font-semibold text-brand-deep">
             {formatPrice(product.price)}
           </span>
           {discount > 0 && product.oldPrice && (

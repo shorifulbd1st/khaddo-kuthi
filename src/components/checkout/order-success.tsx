@@ -27,7 +27,7 @@ export function OrderSuccess() {
   if (!order) {
     return (
       <div className="py-24 text-center">
-        <h1 className="text-3xl font-semibold text-brand-deep">No recent order</h1>
+        <h1 className="text-3xl font-bold text-brand-deep">No recent order</h1>
         <Link
           href={SHOP_PATH}
           className={`${pill} mx-auto mt-5 w-fit bg-brand text-white hover:bg-brand-deep`}
@@ -43,7 +43,7 @@ export function OrderSuccess() {
       <span className="mx-auto grid size-14 place-items-center rounded-full bg-brand text-white">
         <Check aria-hidden="true" className="size-7" />
       </span>
-      <h1 className="mt-4 text-3xl font-semibold text-brand-deep">
+      <h1 className="mt-4 text-3xl font-bold text-brand-deep">
         {ORDERS_ARE_LIVE ? "Thank you for your order" : "Test order complete"}
       </h1>
       <p className="mt-2 text-muted-foreground">

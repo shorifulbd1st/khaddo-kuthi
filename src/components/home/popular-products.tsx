@@ -33,7 +33,7 @@ export function PopularProducts({
             key={shelf.title}
             label={shelf.title}
             heading={
-              <h3 className="text-2xl font-semibold text-brand-deep sm:text-[28px]">
+              <h3 className="text-2xl font-bold text-brand-deep sm:text-[26px]">
                 {shelf.title}
               </h3>
             }

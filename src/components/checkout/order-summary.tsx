@@ -55,7 +55,7 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
         className={cn("max-lg:mt-3 lg:block", !expanded && "hidden")}
       >
         <div className="hidden items-center justify-between lg:flex">
-          <h2 className="text-xl font-semibold text-brand-deep">Your order</h2>
+          <h2 className="text-xl font-bold text-brand-deep">Your order</h2>
           <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium">
             {items}
           </span>

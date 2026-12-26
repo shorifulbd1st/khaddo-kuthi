@@ -55,7 +55,7 @@ export function AddToBag({ product }: { product: Product }) {
             flyToCart(event.currentTarget);
             swap(1, "[data-increase]");
           }}
-          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring"
+          className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand text-sm font-semibold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring"
         >
           <ShoppingBag aria-hidden="true" className="size-4" />
           Add to bag
