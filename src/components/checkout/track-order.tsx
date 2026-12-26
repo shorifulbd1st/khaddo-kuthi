@@ -1,6 +1,6 @@
 "use client";
 
-import { PackageSearch, Phone } from "lucide-react";
+import { Phone, Truck } from "lucide-react";
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
 import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
@@ -35,7 +35,7 @@ export function TrackOrder() {
     <div className="rounded-card border bg-card p-5 shadow-card sm:p-8">
       <div className="text-center">
         <span className="mx-auto grid size-14 place-items-center rounded-full bg-accent text-brand">
-          <PackageSearch aria-hidden="true" className="size-7" />
+          <Truck aria-hidden="true" className="size-7" />
         </span>
         <h1 className="mt-4 text-3xl font-bold text-brand-deep">
           Track your order

@@ -1,4 +1,4 @@
-import { PackageSearch, Phone } from "lucide-react";
+import { Phone, Truck } from "lucide-react";
 import Link from "next/link";
 import { getCategories } from "@/lib/api/categories";
 import { TRACK_PATH } from "@/lib/navigation";
@@ -23,14 +23,6 @@ export async function Header() {
           <div className="lg:hidden">
             <SearchDialog />
           </div>
-          <Link
-            href={TRACK_PATH}
-            aria-label="Track your order"
-            title="Track your order"
-            className="grid size-9 shrink-0 place-items-center rounded-full transition-colors outline-none hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-ring min-[360px]:size-10 sm:size-11"
-          >
-            <PackageSearch aria-hidden="true" className="size-5.5" />
-          </Link>
           <a
             href={PHONE_HREF}
             aria-label={`Call ${PHONE}`}
@@ -41,6 +33,16 @@ export async function Header() {
             </span>
             <span className="hidden sm:inline">{PHONE}</span>
           </a>
+          <Link
+            href={TRACK_PATH}
+            aria-label="Track your order"
+            title="Track your order"
+            className="group shrink-0 rounded-full border border-[#2e7d32]/30 p-1 transition-colors outline-none hover:border-[#2e7d32] focus-visible:ring-3 focus-visible:ring-ring"
+          >
+            <span className="grid size-8 place-items-center rounded-full bg-[#d8ecd0] text-[#2e7d32] transition-colors group-hover:bg-[#2e7d32] group-hover:text-white">
+              <Truck aria-hidden="true" className="size-4.5" />
+            </span>
+          </Link>
           <MobileMenu categories={categories} />
         </div>
       </div>
