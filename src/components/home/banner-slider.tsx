@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type PointerEvent, useEffect, useRef, useState } from "react";
 import { SHOP_PATH } from "@/lib/navigation";
 
 // `position` keeps the products in view where a screen crops the photo.
@@ -34,11 +34,13 @@ const AUTO_PLAY_MS = 4500;
 const reducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Swipes natively and moves on by itself. */
+/** Swipes natively, can be dragged with a mouse and moves on by itself. */
 export function BannerSlider() {
   const ref = useRef<HTMLUListElement>(null);
   const paused = useRef(false);
   const touchedAt = useRef(0);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -62,9 +64,60 @@ export function BannerSlider() {
     const list = ref.current;
     if (!list) return;
     // The extra last slide is a copy of the first, so this jump is not visible.
-    if (list.scrollLeft >= slides.length * list.clientWidth - 1)
+    if (!drag.current && list.scrollLeft >= slides.length * list.clientWidth - 1)
       list.scrollTo({ left: 0, behavior: "instant" });
     setCurrent(Math.round(list.scrollLeft / list.clientWidth) % slides.length);
+  }
+
+  // Touch already scrolls by itself, so only the mouse needs this.
+  function startDrag(event: PointerEvent<HTMLUListElement>) {
+    dragged.current = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag.current = {
+      x: event.clientX,
+      left: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  }
+
+  function moveDrag(event: PointerEvent<HTMLUListElement>) {
+    const list = event.currentTarget;
+    const state = drag.current;
+    if (!state) return;
+    // The button was let go outside the slider before the drag began.
+    if (event.buttons === 0) {
+      drag.current = null;
+      return;
+    }
+    const distance = event.clientX - state.x;
+    if (!state.moved) {
+      if (Math.abs(distance) < 6) return;
+      state.moved = true;
+      dragged.current = true;
+      // Going back from the first slide continues from its copy at the end.
+      if (distance > 0 && state.left < 1)
+        state.left = slides.length * list.clientWidth;
+      list.setPointerCapture(event.pointerId);
+      list.style.scrollSnapType = "none";
+    }
+    list.scrollTo({ left: state.left - distance, behavior: "instant" });
+  }
+
+  function endDrag(event: PointerEvent<HTMLUListElement>) {
+    const list = event.currentTarget;
+    const state = drag.current;
+    drag.current = null;
+    if (!state?.moved) return;
+    // A short pull is enough to change the slide.
+    const from = Math.round(state.left / list.clientWidth);
+    const pulled = (list.scrollLeft - state.left) / list.clientWidth;
+    const step = Math.abs(pulled) > 0.12 ? Math.sign(pulled) : 0;
+    const target = Math.max(0, Math.min(slides.length, from + step));
+    show(target);
+    // Snapping would cut the movement short, so it comes back afterwards.
+    setTimeout(() => {
+      if (!drag.current) list.style.scrollSnapType = "";
+    }, 700);
   }
 
   function touch() {
@@ -98,7 +151,19 @@ export function BannerSlider() {
       <ul
         ref={ref}
         onScroll={handleScroll}
-        className="flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onClickCapture={(event) => {
+          // Letting go after a drag must not open the link.
+          if (!dragged.current) return;
+          dragged.current = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
+        onDragStart={(event) => event.preventDefault()}
+        className="cursor-grab select-none active:cursor-grabbing flex snap-x snap-mandatory [scrollbar-width:none] overflow-x-auto overscroll-x-contain"
       >
         {[...slides, slides[0]].map(({ src, alt, position }, index) => {
           const copy = index === slides.length;
@@ -111,7 +176,7 @@ export function BannerSlider() {
               <Link
                 href={SHOP_PATH}
                 tabIndex={copy ? -1 : undefined}
-                className="relative block aspect-video outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-inset sm:aspect-2/1 lg:aspect-5/2"
+                className="relative block cursor-[inherit] aspect-video outline-none focus-visible:ring-4 focus-visible:ring-ring focus-visible:ring-inset sm:aspect-2/1 lg:aspect-5/2"
               >
                 <Image
                   src={src}
