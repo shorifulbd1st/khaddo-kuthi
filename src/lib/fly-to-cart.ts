@@ -40,7 +40,7 @@ export function flyToCart(origin: Element | null) {
     x: from.left + from.width / 2,
     y: from.top + from.height / 2,
   };
-  // Middle of the bag tab, which may only be about to appear.
+  // Middle of the bag tab.
   const end = {
     x: document.documentElement.clientWidth - 32,
     y: window.innerHeight * 0.42 + 40,

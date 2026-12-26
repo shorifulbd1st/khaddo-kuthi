@@ -11,14 +11,14 @@ import {
 import { CHECKOUT_PATH } from "@/lib/navigation";
 import { formatPrice } from "@/lib/product";
 
-/** Tab on the right edge of the screen. Appears once something is in the bag. */
+/** Tab on the right edge of the screen. Always there, except during checkout. */
 export function CartTab() {
   const lines = useCart((state) => state.lines);
   const setOpen = useCartDrawer((state) => state.setOpen);
   const pathname = usePathname();
   const count = cartCount(lines);
 
-  if (count === 0 || pathname === CHECKOUT_PATH) return null;
+  if (pathname === CHECKOUT_PATH) return null;
 
   const items = `${count} ${count === 1 ? "item" : "items"}`;
   const subtotal = formatPrice(cartSubtotal(lines));
