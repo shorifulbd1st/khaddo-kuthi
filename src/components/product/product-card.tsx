@@ -13,8 +13,6 @@ import { AddToBag } from "./add-to-bag";
 function badgeText(product: Product) {
   if (product.availability === "out-of-stock") return "Out of stock";
   if (product.availability === "pre-order") return "Pre-order";
-  const discount = discountPercent(product);
-  if (discount > 0) return `${discount}% off`;
   return product.bestseller ? "Bestseller" : null;
 }
 
@@ -41,11 +39,19 @@ export function ProductCard({
           sizes="(min-width: 1280px) 240px, (min-width: 768px) 31vw, 46vw"
           className={`${photoFit(product.image)} transition-transform duration-300 motion-safe:group-hover:scale-[1.04]`}
         />
-        {badge && (
-          <span className="absolute top-2 left-2 rounded-full bg-white px-2.5 py-1 text-[11px] leading-none font-semibold text-brand">
-            {badge}
-          </span>
-        )}
+        {/* On very narrow cards the discount drops to a second line. */}
+        <div className="absolute inset-x-2 top-2 flex flex-wrap gap-1 text-[11px] leading-none font-semibold">
+          {badge && (
+            <span className="rounded-full bg-white px-2.5 py-1 text-brand">
+              {badge}
+            </span>
+          )}
+          {discount > 0 && (
+            <span className="ml-auto rounded-full bg-brand px-2.5 py-1 text-white">
+              Save {discount}%
+            </span>
+          )}
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-2 pt-3 sm:p-2.5 sm:pt-3">
@@ -69,15 +75,10 @@ export function ProductCard({
             {formatPrice(product.price)}
           </span>
           {discount > 0 && product.oldPrice && (
-            <>
-              <s className="text-xs text-muted-foreground">
-                <span className="sr-only">Old price </span>
-                {formatPrice(product.oldPrice)}
-              </s>
-              <span className="text-xs font-semibold text-brand">
-                {discount}% off
-              </span>
-            </>
+            <s className="text-sm text-muted-foreground">
+              <span className="sr-only">Old price </span>
+              {formatPrice(product.oldPrice)}
+            </s>
           )}
         </p>
         <div className="relative z-10">
