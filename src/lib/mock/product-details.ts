@@ -1,6 +1,15 @@
 // Sample copy, written for development. Descriptions are keyed by Product.nameEn
 // because every pack size of an item shares one text.
 export const mockDescriptions: Record<string, string> = {
+  "Chinigura aromatic rice":
+    "Aromatic, wholesome Chinigura rice for polao, payesh and everyday meals.",
+  "Pure mustard oil":
+    "Traditional mustard oil with a distinctive aroma and taste.",
+  "Raw honey": "A golden touch of sweetness for your everyday table.",
+  "Pure ghee": "Golden ghee with a rich aroma for rice, polao and sweets.",
+  "Mosur dal red lentils":
+    "Red lentils that cook quickly into a comforting everyday dal.",
+  "Traditional spice mix": "A blend of familiar spices for everyday curries.",
   "Black cumin flower honey":
     "Dark, full-bodied honey from black cumin blossom. Lovely in warm water, over toast or straight from the spoon.",
   "Lychee flower honey":

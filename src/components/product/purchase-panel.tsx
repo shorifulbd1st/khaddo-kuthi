@@ -2,9 +2,10 @@
 
 import { Check, ShoppingBag } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { QtyStepper } from "@/components/ui/qty-stepper";
 import { MAX_QTY, useCart } from "@/lib/cart-store";
+import { flyToCart } from "@/lib/fly-to-cart";
 import { CHECKOUT_PATH } from "@/lib/navigation";
 import { formatPrice, fullName } from "@/lib/product";
 import { cn } from "@/lib/utils";
@@ -69,7 +70,8 @@ export function PurchasePanel({ product }: { product: Product }) {
     );
   }
 
-  function addToBag() {
+  function addToBag(event: MouseEvent<HTMLButtonElement>) {
+    flyToCart(event.currentTarget);
     setQty(product, inBag + qty);
     setJustAdded(true);
     clearTimeout(timer.current);

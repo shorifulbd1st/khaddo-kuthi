@@ -123,7 +123,7 @@ type Order = {
 - UI শুধু English-এ, product name বাংলায়। বাং/EN toggle নেই।
 - Delivery charge আপাতত নমুনা দামে (`src/lib/delivery.ts`), free delivery বন্ধ।
 - Phone ও WhatsApp: `src/lib/site.ts`।
-- Home-এর ক্রম: Banner, Featured Categories, Best Selling, Our Impact, Popular Products, About, CTA, Testimonials, FAQ।
+- Home-এর ক্রম: Banner, Featured Categories, Best Selling, Our Impact, Popular Products, CTA, Testimonials, FAQ।
 
 **বাকি:**
 

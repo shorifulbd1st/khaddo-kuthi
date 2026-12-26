@@ -23,7 +23,7 @@ export function RelatedProducts({
         More from our pantry
       </h2>
       {/* Swipes sideways on smaller screens, one full row on desktop. */}
-      <ul className="-mx-3.5 flex snap-x scroll-px-3.5 gap-3 overflow-x-auto px-3.5 pb-3 min-[380px]:-mx-4.5 min-[380px]:scroll-px-4.5 min-[380px]:px-4.5 sm:-mx-8 sm:scroll-px-8 sm:gap-4 sm:px-8 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+      <ul className="flex snap-x gap-3 overflow-x-auto pb-3 max-lg:page-bleed sm:gap-4 lg:grid lg:grid-cols-5 lg:overflow-visible">
         {products.map((product) => (
           <li
             key={product.slug}

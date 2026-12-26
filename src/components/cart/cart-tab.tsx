@@ -26,10 +26,11 @@ export function CartTab() {
   return (
     <button
       type="button"
+      data-cart-bump
       aria-label={`Open your bag: ${items}, ${subtotal}`}
       aria-haspopup="dialog"
       onClick={() => setOpen(true)}
-      className="fixed top-[42%] right-0 z-30 min-w-15 cursor-pointer overflow-hidden rounded-l-xl text-center text-[11px] font-semibold shadow-[0_6px_20px_#123c1940] outline-none motion-safe:animate-in motion-safe:slide-in-from-right focus-visible:ring-3 focus-visible:ring-ring sm:min-w-17 sm:text-xs"
+      className="fixed top-[42%] right-0 z-30 min-w-15 cursor-pointer origin-right overflow-hidden rounded-l-xl text-center text-[11px] font-semibold shadow-[0_6px_20px_#123c1940] outline-none motion-safe:animate-in motion-safe:slide-in-from-right focus-visible:ring-3 focus-visible:ring-ring sm:min-w-17 sm:text-xs"
     >
       <span className="flex flex-col items-center gap-1 bg-brand-deep px-2 py-2 text-white">
         <ShoppingBag aria-hidden="true" className="size-4.5" />

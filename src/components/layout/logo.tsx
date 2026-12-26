@@ -14,7 +14,7 @@ export function Logo({ className }: { className?: string }) {
       <svg
         viewBox="0 0 64 64"
         aria-hidden="true"
-        className="size-9 shrink-0 min-[380px]:size-10.5 sm:size-12 xl:size-13.5"
+        className="-ml-1 size-9 shrink-0 xl:-ml-1.5 min-[380px]:size-10.5 sm:size-12 xl:size-13.5"
       >
         <path
           d="M9 28 32 5 55 28h-8L32 13 15 30v23h37L39 40l6-5 13 14v12H8V28z"

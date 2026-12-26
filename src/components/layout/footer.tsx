@@ -68,7 +68,7 @@ export async function Footer() {
         className="pointer-events-none absolute -right-14 -bottom-16 -z-10 w-32 -scale-x-100 sm:w-48"
       />
 
-      <div className="mx-auto max-w-[1344px] px-4.5 pt-9 sm:px-8 sm:pt-12">
+      <div className="page-container pt-9 sm:pt-12">
         <div className="grid grid-cols-2 gap-x-4 gap-y-8 pb-8 md:gap-x-8 lg:grid-cols-[1.25fr_.8fr_.9fr_1.4fr]">
           <div className="col-span-2 md:col-span-1">
             <Logo className="text-white" />
@@ -128,7 +128,7 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center gap-x-6 gap-y-1 border-t border-white/20 pt-3 pb-20 text-center text-xs text-[#e8f1e2] md:flex-row md:justify-between md:pr-16 md:pb-3">
+        <div className="flex flex-col items-center gap-x-6 gap-y-1 border-t border-white/20 pt-3 pb-20 text-center text-xs text-[#e8f1e2] md:flex-row md:justify-between md:pr-16 md:pb-3 min-[90rem]:pr-0">
           <p>© {year} Khaddo Kuthi. All rights reserved.</p>
           <ul className="flex flex-wrap justify-center gap-x-4">
             {policies.map((policy) => (

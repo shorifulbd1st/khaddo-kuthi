@@ -10,27 +10,27 @@ const badges = [
   { icon: Truck, text: "Home Delivery" },
 ];
 
-/** 70% of the header's width on desktop, wider on smaller screens. */
 export function Banner() {
   return (
-    <section className="mx-auto w-full px-3.5 pt-4 min-[380px]:px-4.5 sm:px-8 sm:pt-6 lg:w-[70%] lg:px-0">
+    <section className="page-container pt-4 sm:pt-6">
       <h1 className="sr-only">Khaddo Kuthi: Goodness from Our Land</h1>
       <Link
         href={SHOP_PATH}
         aria-label="Shop all products"
         className="block overflow-hidden rounded-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring sm:rounded-[28px]"
       >
+        {/* Cropped from the top only, so the badges below cover just the table edge. */}
         <Image
           src="/images/banner.webp"
           alt="Honey, ghee, mustard oil, jaggery, rice and spices on a table beside a green rice field"
           width={1672}
           height={941}
           preload
-          sizes="(min-width: 1024px) 70vw, 100vw"
-          className="h-auto w-full"
+          sizes="(min-width: 1344px) 1280px, 100vw"
+          className="aspect-video h-auto w-full object-cover object-bottom sm:aspect-2/1 lg:aspect-[64/29]"
         />
       </Link>
-      <ul className="relative mx-2 -mt-5 grid grid-cols-2 gap-y-2 rounded-card border bg-[#f5f8e5] px-2 py-3 shadow-card sm:-mt-7 md:grid-cols-4 lg:-mx-6">
+      <ul className="relative mx-2 -mt-4 grid grid-cols-2 gap-y-2 rounded-card border bg-[#f5f8e5] px-2 py-3 shadow-card sm:-mt-7 md:grid-cols-4 lg:mx-10">
         {badges.map(({ icon: Icon, text }) => (
           <li
             key={text}

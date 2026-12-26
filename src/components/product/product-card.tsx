@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   discountPercent,
   formatPrice,
+  photoFit,
   productHref,
 } from "@/lib/product";
 import type { Product } from "@/types";
@@ -34,14 +35,13 @@ export function ProductCard({
   return (
     <article className="group relative flex h-full flex-col rounded-[18px] border bg-card p-1.5 shadow-card transition-shadow hover:shadow-[0_8px_24px_#233c111f] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
       <div className="relative aspect-square overflow-hidden rounded-[13px] bg-[#f1f5e6]">
-        {/* Multiply hides the white backdrop of the product photos. */}
         <Image
           src={product.image}
           alt=""
           fill
           preload={preload}
           sizes="(min-width: 1280px) 240px, (min-width: 768px) 31vw, 46vw"
-          className="object-contain p-2 mix-blend-multiply transition-transform duration-300 motion-safe:group-hover:scale-[1.04]"
+          className={`${photoFit(product.image)} transition-transform duration-300 motion-safe:group-hover:scale-[1.04]`}
         />
         {badge && (
           <span className="absolute top-2 left-2 rounded-full bg-white px-2.5 py-1 text-[11px] leading-none font-semibold text-brand">

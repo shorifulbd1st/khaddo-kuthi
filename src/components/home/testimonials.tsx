@@ -1,3 +1,4 @@
+import { Carousel } from "./carousel";
 import { Section, SectionHeading } from "./section";
 
 // SAMPLE REVIEWS from the design mockup. Replace with real ones before launch,
@@ -18,6 +19,16 @@ const reviews = [
     name: "Rafiq R.",
     text: "A spoonful of honey is a lovely addition to my morning tea. Really enjoyed it.",
   },
+  {
+    initials: "SA",
+    name: "Sadia A.",
+    text: "The ghee smells wonderful. Just a little on warm rice makes the whole meal special.",
+  },
+  {
+    initials: "MK",
+    name: "Mahmud K.",
+    text: "The lentils cooked quickly and tasted great. A handy staple to keep at home.",
+  },
 ];
 
 export function Testimonials() {
@@ -27,11 +38,11 @@ export function Testimonials() {
         title="What Our Customers Say"
         text="What a little natural goodness can mean to everyday life."
       />
-      <ul className="grid gap-3 md:grid-cols-3 md:gap-5">
+      <Carousel label="Customer reviews" itemName="reviews" autoPlay dots>
         {reviews.map(({ initials, name, text }) => (
           <li
             key={name}
-            className="flex flex-col rounded-card border bg-[#fbfcf5] p-5 shadow-card"
+            className="flex w-[85%] shrink-0 snap-start flex-col rounded-card border bg-[#fbfcf5] p-5 shadow-card sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]"
           >
             <div className="flex items-center gap-3">
               <span
@@ -59,7 +70,7 @@ export function Testimonials() {
             </p>
           </li>
         ))}
-      </ul>
+      </Carousel>
     </Section>
   );
 }

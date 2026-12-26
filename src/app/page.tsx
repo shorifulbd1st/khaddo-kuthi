@@ -1,4 +1,3 @@
-import { About } from "@/components/home/about";
 import { Banner } from "@/components/home/banner";
 import { Carousel } from "@/components/home/carousel";
 import { CategoryMarquee } from "@/components/home/category-marquee";
@@ -32,17 +31,21 @@ export default async function Home() {
       <Banner />
 
       <Section id="categories">
-        <SectionHeading eyebrow="Our Products" title="Featured Categories" />
+        <SectionHeading
+          eyebrow="Our Products"
+          title="Shop by Category"
+          text="A curated range of natural food inspired by Bangladesh."
+        />
         <CategoryMarquee tiles={tiles} />
       </Section>
 
-      <Section id="best-sellers" className="bg-cream">
+      <Section id="best-sellers">
         <SectionHeading
           eyebrow="Shop favourites"
           title="Best Selling Products"
           link={{ label: "View all", href: SHOP_PATH }}
         />
-        <Carousel label="Best selling products">
+        <Carousel label="Best selling products" autoPlay>
           {bestSellers.map((product) => (
             <li
               key={product.slug}
@@ -60,7 +63,7 @@ export default async function Home() {
 
       <Impact />
 
-      <Section id="products" className="bg-cream">
+      <Section id="products">
         <SectionHeading
           eyebrow="Best from Our Categories"
           title="Popular Products"
@@ -69,7 +72,6 @@ export default async function Home() {
         <PopularProducts products={products} categories={categories} />
       </Section>
 
-      <About />
       <CtaBand />
       <Testimonials />
       <Faq />

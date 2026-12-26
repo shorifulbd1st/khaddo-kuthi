@@ -8,8 +8,10 @@ export const metadata: Metadata = {
 
 export default function OrderSuccessPage() {
   return (
-    <main className="mx-auto w-full max-w-xl flex-1 px-3.5 py-10 min-[380px]:px-4.5 sm:py-14">
-      <OrderSuccess />
+    <main className="page-container flex-1 pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <div className="mx-auto max-w-lg">
+        <OrderSuccess />
+      </div>
     </main>
   );
 }

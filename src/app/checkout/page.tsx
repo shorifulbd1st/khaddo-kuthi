@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default async function CheckoutPage() {
   return (
-    <main className="mx-auto w-full max-w-[1120px] flex-1 px-3.5 pt-4 pb-16 min-[380px]:px-4.5 sm:px-8">
+    <main className="page-container flex-1 pt-6 pb-16 sm:pb-20">
       <h1 className="sr-only">Checkout</h1>
       <Checkout products={await getProducts()} />
     </main>

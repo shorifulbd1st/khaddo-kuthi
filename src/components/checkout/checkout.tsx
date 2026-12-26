@@ -206,7 +206,7 @@ function CheckoutForm({
           <button
             type="button"
             onClick={() => openBag(true)}
-            className="min-h-11 cursor-pointer rounded-full px-2 text-brand outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
+            className="-ml-2 min-h-11 cursor-pointer rounded-full px-2 text-brand outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring"
           >
             Bag
           </button>

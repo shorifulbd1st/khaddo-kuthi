@@ -27,8 +27,9 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                 href={href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "border-b-2 border-transparent py-2 whitespace-nowrap transition-colors outline-none hover:text-[#30731a] focus-visible:ring-3 focus-visible:ring-ring",
-                  active && "border-[#6da733] text-[#30731a]",
+                  "border-b-2 border-transparent py-2 whitespace-nowrap transition-[border-color] outline-none hover:border-current/40 focus-visible:ring-3 focus-visible:ring-ring",
+                  active &&
+                    "border-brand-lime hover:border-brand-lime group-data-scrolled/header:border-[#6da733]",
                 )}
               >
                 {label}
@@ -37,7 +38,7 @@ export function DesktopNav({ categories }: { categories: Category[] }) {
                 <DropdownMenu modal={false}>
                   <DropdownMenuTrigger
                     aria-label="Show product categories"
-                    className="group grid size-6 cursor-pointer place-items-center rounded-full outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring"
+                    className="group grid size-6 cursor-pointer place-items-center rounded-full outline-none hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-ring"
                   >
                     <ChevronDown className="size-3.5 transition-transform group-data-[state=open]:rotate-180" />
                   </DropdownMenuTrigger>

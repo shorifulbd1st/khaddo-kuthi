@@ -1,10 +1,7 @@
-"use client";
-
-import { Pause, Play } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
 import { categoryHref } from "@/lib/navigation";
+import { photoFit } from "@/lib/product";
 
 export type CategoryTile = {
   slug: string;
@@ -17,14 +14,9 @@ export type CategoryTile = {
 const COPIES = [0, 1, 2, 3];
 
 export function CategoryMarquee({ tiles }: { tiles: CategoryTile[] }) {
-  const [paused, setPaused] = useState(false);
-
   return (
     <div>
-      <div
-        className="marquee overflow-hidden mask-x-from-95% mask-x-to-100%"
-        data-paused={paused || undefined}
-      >
+      <div className="marquee overflow-hidden mask-x-from-95% mask-x-to-100%">
         <div className="marquee-track flex w-max py-2">
           {COPIES.map((copy) => (
             <ul key={copy} aria-hidden={copy > 0} className="flex">
@@ -42,7 +34,7 @@ export function CategoryMarquee({ tiles }: { tiles: CategoryTile[] }) {
                         alt=""
                         width={136}
                         height={136}
-                        className="size-full object-contain p-3 mix-blend-multiply"
+                        className={`size-full ${photoFit(image)}`}
                       />
                     </span>
                     <span className="mt-2.5 block text-sm font-semibold sm:text-base">
@@ -58,19 +50,6 @@ export function CategoryMarquee({ tiles }: { tiles: CategoryTile[] }) {
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        onClick={() => setPaused(!paused)}
-        className="mx-auto mt-2 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-4 text-xs text-muted-foreground outline-none hover:text-brand focus-visible:ring-3 focus-visible:ring-ring motion-reduce:hidden"
-      >
-        {paused ? (
-          <Play aria-hidden="true" className="size-3.5" />
-        ) : (
-          <Pause aria-hidden="true" className="size-3.5" />
-        )}
-        {paused ? "Play" : "Pause"}
-        <span className="sr-only"> moving categories</span>
-      </button>
     </div>
   );
 }

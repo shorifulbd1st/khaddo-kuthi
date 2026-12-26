@@ -59,7 +59,11 @@
 
 :root {
   --header-height: 4rem;
-  --background: #fdfdf9;
+  /* Site width and side spacing. Every page, the header and the footer use these. */
+  --site-width: 80rem;
+  --gutter: 0.875rem;
+  /* One page colour for the whole site. */
+  --background: #fbfaf7;
   --foreground: #172b1b;
   --card: #ffffff;
   --card-foreground: #172b1b;
@@ -94,10 +98,32 @@
 }
 
 
+@media (width >= 380px) {
+  :root {
+    --gutter: 1.125rem;
+  }
+}
+
 @media (width >= 40rem) {
   :root {
     --header-height: 5rem;
+    --gutter: 2rem;
   }
+}
+
+/* Content is at most 1280px wide, plus the side gutters. */
+@utility page-container {
+  width: 100%;
+  max-width: calc(var(--site-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Lets a swipeable row run to the screen edges while its items stay aligned. */
+@utility page-bleed {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
 }
 
 @layer base {
@@ -124,8 +150,7 @@
     animation: marquee 45s linear infinite;
   }
   .marquee:hover .marquee-track,
-  .marquee:focus-within .marquee-track,
-  .marquee[data-paused] .marquee-track {
+  .marquee:focus-within .marquee-track {
     animation-play-state: paused;
   }
 

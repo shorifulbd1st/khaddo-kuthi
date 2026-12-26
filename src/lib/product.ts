@@ -21,3 +21,13 @@ export function discountPercent(product: Product) {
   if (!product.oldPrice || !isOnSale(product)) return 0;
   return Math.round((1 - product.price / product.oldPrice) * 100);
 }
+
+/**
+ * Photos in /images/products are cut-outs on white and need room around them.
+ * Any other photo is a full scene that fills its frame.
+ */
+export function photoFit(image: string) {
+  return image.startsWith("/images/products/")
+    ? "object-contain p-2 mix-blend-multiply"
+    : "object-cover";
+}

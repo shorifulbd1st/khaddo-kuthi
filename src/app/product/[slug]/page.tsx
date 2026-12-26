@@ -77,14 +77,14 @@ export default async function ProductPage({
   };
 
   return (
-    <main className="flex-1 bg-linear-to-b from-[#faf2e8] to-background to-[34rem]">
+    <main className="flex-1">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="mx-auto max-w-[1344px] px-3.5 pt-6 pb-16 min-[380px]:px-4.5 sm:px-8 sm:pb-20">
+      <div className="page-container pt-6 pb-16 sm:pb-20">
         <nav aria-label="Breadcrumb" className="text-sm text-muted-foreground">
           <ol className="flex flex-wrap items-center gap-2">
             <li>
@@ -108,7 +108,9 @@ export default async function ProductPage({
           </ol>
         </nav>
 
-        <div className="mx-auto mt-5 grid max-w-[1060px] items-start gap-7 md:grid-cols-2 lg:gap-13">
+        <div
+          data-product
+          className="mt-5 grid items-start gap-7 md:grid-cols-2 lg:grid-cols-[5fr_6fr] lg:gap-12">
           <div className="group relative aspect-square overflow-hidden rounded-card bg-white shadow-card md:sticky md:top-[calc(var(--header-height)+0.5rem)]">
             <Image
               src={product.image}

@@ -47,13 +47,13 @@ export function PopularProducts({
     <Tabs.Root defaultValue="all">
       <Tabs.List
         aria-label="Product categories"
-        className="-mx-3.5 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-3.5 py-1 min-[380px]:-mx-4.5 min-[380px]:px-4.5 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:justify-center"
+        className="mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto py-1 max-lg:page-bleed lg:flex-wrap lg:justify-center"
       >
         {tabs.map(({ value, label }) => (
           <Tabs.Trigger
             key={value}
             value={value}
-            className="min-h-11 shrink-0 cursor-pointer rounded-full border bg-cream px-4.5 text-sm font-semibold text-[#42603a] transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring data-[state=active]:border-brand data-[state=active]:bg-brand data-[state=active]:text-white"
+            className="min-h-11 shrink-0 cursor-pointer rounded-full border border-[#dce5d1] bg-[#f8faf0] px-4.5 text-sm font-bold text-[#42603a] transition-colors outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring sm:min-h-10 data-[state=active]:border-[#2e701b] data-[state=active]:bg-[#2e701b] data-[state=active]:text-white"
           >
             {label}
           </Tabs.Trigger>

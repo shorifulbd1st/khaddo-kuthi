@@ -152,7 +152,7 @@ export function Shop({
 
       <div className="mt-5 gap-8 lg:grid lg:grid-cols-[210px_1fr] xl:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">
-          <div className="sticky top-(--header-height) max-h-[calc(100dvh-var(--header-height))] overflow-y-auto pr-2 pb-4 pl-1">
+          <div className="sticky top-(--header-height) -ml-1 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto pr-2 pb-4 pl-1">
             <div className="flex h-9 items-center justify-between border-b pb-2">
               <h2 className="font-sans font-semibold">Filters</h2>
               {countFilters(filters) > 0 && (
