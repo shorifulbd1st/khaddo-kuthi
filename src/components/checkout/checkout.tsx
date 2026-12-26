@@ -33,6 +33,7 @@ import {
   type CheckoutData,
   type CheckoutInput,
   checkoutSchema,
+  normalizePhone,
 } from "./checkout-schema";
 import { OrderSummary } from "./order-summary";
 
@@ -193,6 +194,8 @@ function CheckoutForm({
     }
   }
 
+  const phoneField = register("phone");
+
   const describe = (name: keyof CheckoutInput) => ({
     id: name,
     "aria-invalid": errors[name] ? true : undefined,
@@ -252,10 +255,17 @@ function CheckoutForm({
               error={errors.phone}
             >
               <input
-                {...register("phone")}
+                {...phoneField}
+                onChange={(event) => {
+                  // Only digits stay in the box, also when a number is pasted.
+                  const input = event.target;
+                  const digits = normalizePhone(input.value).slice(0, 11);
+                  if (input.value !== digits) input.value = digits;
+                  return phoneField.onChange(event);
+                }}
                 {...describe("phone")}
                 type="tel"
-                inputMode="tel"
+                inputMode="numeric"
                 autoComplete="tel"
                 placeholder="01XXXXXXXXX"
                 className={cn(fieldClass, "h-12")}
