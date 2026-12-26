@@ -7,11 +7,12 @@ export function ShopSkeleton() {
       <span className="sr-only">Loading products</span>
       <div className="h-5 w-40 rounded bg-secondary" />
       <div className="mt-3 h-10 w-56 rounded bg-secondary" />
-      <div className="mt-3 flex h-18 items-center justify-between gap-2.5 border-b">
-        <div className="h-11 w-full max-w-105 rounded-full bg-secondary" />
-        <div className="h-11 w-40 shrink-0 rounded-full bg-secondary" />
-      </div>
-      <div className="mt-17 lg:ml-71">
+      <div className="mt-4 border-b" />
+      <div className="lg:ml-71">
+        <div className="flex justify-end gap-2.5 py-3.5">
+          <div className="h-11 w-full max-w-80 rounded-full bg-secondary" />
+          <div className="h-11 w-40 shrink-0 rounded-full bg-secondary" />
+        </div>
         <ProductGrid>
           {Array.from({ length: PAGE_SIZE }, (_, index) => (
             <li

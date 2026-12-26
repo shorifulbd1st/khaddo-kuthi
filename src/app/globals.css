@@ -126,11 +126,7 @@
   scroll-padding-inline: var(--gutter);
 }
 
-/* Height of the pinned search and sort bar on the product list. */
 @layer base {
-  :root {
-    --shop-bar-height: 4.5rem;
-  }
   * {
     @apply border-border outline-ring/50;
   }

@@ -85,65 +85,27 @@ export function Shop({
   return (
     <>
       <nav aria-label="Breadcrumb" className="pt-5 text-sm text-muted-foreground">
-          <ol className="flex flex-wrap items-center gap-2">
-            <li>
-              <Link href="/" className="hover:text-brand">
-                Home
-              </Link>
-            </li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-foreground">
-              All products
-            </li>
-          </ol>
-        </nav>
-        <h1 className="mt-2 text-3xl font-bold text-brand-deep sm:text-4xl">
-          All products
-        </h1>
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="hover:text-brand">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" className="text-foreground">
+            All products
+          </li>
+        </ol>
+      </nav>
+      <h1 className="mt-2 text-3xl font-bold text-brand-deep sm:text-4xl">
+        All products
+      </h1>
 
-      {/* Only search and sort stay under the header while the products scroll. */}
-      <div className="sticky top-(--header-height) z-20 mt-3 flex min-h-(--shop-bar-height) flex-wrap content-center items-center gap-2.5 border-b page-bleed bg-background py-3.5 lg:mx-0 lg:px-0">
-              <ShopSearch
-                query={query}
-                onSearch={(q) => updateUrl({ q }, "replace")}
-              />
-              <FilterSheet
-                products={products}
-                categories={categories}
-                filters={filters}
-                countResults={(draft) =>
-                  filterProducts(products, categories, { ...state, filters: draft })
-                    .length
-                }
-                onApply={setFilters}
-              />
-              <div className="relative ml-auto max-w-44 min-w-0 flex-1 sm:max-w-none sm:flex-none">
-                <ArrowUpDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
-                />
-                <select
-                  aria-label="Sort products"
-                  value={sort}
-                  onChange={(event) =>
-                    updateUrl({
-                      sort: event.target.value === "popular" ? "" : event.target.value,
-                    })
-                  }
-                  className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border bg-white pr-4 pl-10 text-base font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
-                >
-                  {sortOptions.map(({ value, label }) => (
-                    <option key={value} value={value}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-      </div>
+      <div className="mt-4 border-b" />
 
       <div className="gap-8 lg:grid lg:grid-cols-[236px_1fr] xl:gap-12">
         <aside aria-label="Filters" className="hidden lg:block">
-          <div className="sticky top-[calc(var(--header-height)+var(--shop-bar-height))] -ml-1 max-h-[calc(100dvh-var(--header-height)-var(--shop-bar-height))] overflow-y-auto pt-2.5 pr-1 pb-4 pl-1">
+          <div className="sticky top-(--header-height) -ml-1 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto pt-3.5 pr-1 pb-4 pl-1">
             <div className="flex h-11 items-center justify-between border-b">
               <h2 className="font-sans font-semibold">Filters</h2>
               {countFilters(filters) > 0 && (
@@ -168,11 +130,54 @@ export function Shop({
         </aside>
 
         <section aria-label="Products" className="min-w-0">
-          <div className="flex min-h-17 flex-wrap items-center gap-2 py-4">
-            <p role="status" className="mr-2 text-sm text-muted-foreground">
+          {/* Stays under the header while the products scroll beneath it. */}
+          <div className="sticky top-(--header-height) z-20 flex flex-wrap items-center gap-2.5 bg-background py-3.5 max-lg:page-bleed">
+            <p
+              role="status"
+              className="order-last w-full text-sm text-muted-foreground lg:order-none lg:mr-auto lg:w-auto"
+            >
               {results.length} {results.length === 1 ? "product" : "products"}
               {query && ` for “${query}”`}
             </p>
+            <ShopSearch
+              query={query}
+              onSearch={(q) => updateUrl({ q }, "replace")}
+            />
+            <FilterSheet
+              products={products}
+              categories={categories}
+              filters={filters}
+              countResults={(draft) =>
+                filterProducts(products, categories, { ...state, filters: draft })
+                  .length
+              }
+              onApply={setFilters}
+            />
+            <div className="relative ml-auto max-w-44 min-w-0 flex-1 sm:max-w-none sm:flex-none lg:ml-0">
+              <ArrowUpDown
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
+              />
+              <select
+                aria-label="Sort products"
+                value={sort}
+                onChange={(event) =>
+                  updateUrl({
+                    sort: event.target.value === "popular" ? "" : event.target.value,
+                  })
+                }
+                className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border bg-white pr-4 pl-10 text-base font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
+              >
+                {sortOptions.map(({ value, label }) => (
+                  <option key={value} value={value}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pb-4 empty:hidden">
             {chips.map(({ group, value, label }) => (
               <button
                 key={`${group}-${value}`}
