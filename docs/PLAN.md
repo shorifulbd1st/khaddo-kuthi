@@ -15,7 +15,7 @@ Source: `khaddo kuthi/Khaddo_Kuthi_Source/index.html` (colour, layout আর tex
 
 | ক্রম | Section | Component | মূল behaviour |
 | --- | --- | --- | --- |
-| 1 | Header | `Header`, `MobileMenu` | top bar, pill nav (Home, Our Products), logo মাঝে, phone, search |
+| 1 | Header | `Header`, `MobileMenu` | top bar, logo বামে; ডানে Shop, search box, order track, phone |
 | 2 | Hero | `Hero` | ২টা CTA, mobile-এ text উপরে ও ছবি নিচে |
 | 3 | Trust bar | `TrustBar` | desktop ৪ column, mobile ২ column |
 | 4 | About | `About` | ছবি + text + ৩টা feature card |

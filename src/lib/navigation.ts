@@ -1,12 +1,15 @@
 export const SHOP_PATH = "/products";
 export const CHECKOUT_PATH = "/checkout";
 
+export const TRACK_PATH = "/order/track";
+
 export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Our Products", href: SHOP_PATH },
+  { label: "Shop", href: SHOP_PATH },
+  { label: "Track your order", href: TRACK_PATH },
 ];
 
 export const footerLinks = [
+  { label: "Home", href: "/" },
   ...navLinks,
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/#contact" },

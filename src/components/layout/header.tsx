@@ -1,7 +1,10 @@
-import { Phone } from "lucide-react";
+import { PackageSearch, Phone } from "lucide-react";
+import Link from "next/link";
 import { getCategories } from "@/lib/api/categories";
+import { TRACK_PATH } from "@/lib/navigation";
 import { PHONE, PHONE_HREF } from "@/lib/site";
 import { DesktopNav } from "./desktop-nav";
+import { HeaderSearch } from "./header-search";
 import { Logo } from "./logo";
 import { MobileMenu } from "./mobile-menu";
 import { SearchDialog } from "./search-dialog";
@@ -11,11 +14,23 @@ export async function Header() {
 
   return (
     <header className="sticky top-0 z-40 h-(--header-height) shrink-0 border-b border-[#d9e4d0] bg-[#f2f6ee]/90 text-[#16301f] backdrop-blur-md">
-      <div className="page-container flex h-full items-center justify-between gap-3 lg:gap-8">
+      <div className="page-container flex h-full items-center justify-between gap-2 sm:gap-3">
         <Logo />
-        <DesktopNav categories={categories} />
 
-        <div className="ml-auto flex items-center gap-1 sm:gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2 lg:gap-3">
+          <DesktopNav categories={categories} />
+          <HeaderSearch />
+          <div className="lg:hidden">
+            <SearchDialog />
+          </div>
+          <Link
+            href={TRACK_PATH}
+            aria-label="Track your order"
+            title="Track your order"
+            className="grid size-9 shrink-0 place-items-center rounded-full transition-colors outline-none hover:bg-current/10 focus-visible:ring-3 focus-visible:ring-ring min-[360px]:size-10 sm:size-11"
+          >
+            <PackageSearch aria-hidden="true" className="size-5.5" />
+          </Link>
           <a
             href={PHONE_HREF}
             aria-label={`Call ${PHONE}`}
@@ -26,7 +41,6 @@ export async function Header() {
             </span>
             <span className="hidden sm:inline">{PHONE}</span>
           </a>
-          <SearchDialog />
           <MobileMenu categories={categories} />
         </div>
       </div>
