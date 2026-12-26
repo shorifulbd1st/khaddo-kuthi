@@ -28,7 +28,7 @@ Source: `khaddo kuthi/Khaddo_Kuthi_Source/index.html` (colour, layout আর tex
 | 11 | Footer | `Footer` | link, category, newsletter |
 
 ### Demo থেকে যা বদলাবে
-- **Font:** Arial বাদ, Playfair Display (title) + Inter (body)। বাংলা product name-এর জন্য Hind Siliguri (প্রস্তাবিত), কারণ প্রথম দুটোতে বাংলা অক্ষর নেই।
+- **Font:** Arial বাদ, Geist Sans (title) + Inter (body)। বাংলা product name-এর জন্য Hind Siliguri (প্রস্তাবিত), কারণ প্রথম দুটোতে বাংলা অক্ষর নেই।
 - **Product card:** star rating আর গোল cart icon বাদ, bismillahagro-র মতো "Add to bag"।
 - **Cart:** মাঝখানের popup বাদ, ডান দিকের drawer।
 - **Search:** popup থেকে search করলে Shop page-এর সাথে মিলবে।
@@ -66,14 +66,14 @@ khaddo-kuthi/
 ## ৪. API contract (draft, colleague-এর সাথে মিলাতে হবে)
 
 ```ts
-type Category = { slug: string; name: string };
+type Category = { slug: string; name: string; image: string };
 
 type Product = {
   id: number;            // বড় id মানে নতুন product
   slug: string;
-  name: string;          // বাংলা, যেমন হলুদের গুঁড়ো
-  size: string;          // বাংলা, যেমন ৫০০ গ্রাম
-  nameEn: string;        // শুধু search-এর জন্য
+  name: string;          // English, যেমন Turmeric Powder
+  size: string;          // যেমন 500 g
+  nameBn: string;        // বাংলা, শুধু search-এর জন্য
   category: string;      // Category.slug
   price: number;         // টাকা
   oldPrice?: number;     // "% off" frontend হিসাব করে
@@ -120,10 +120,10 @@ type Order = {
 **ঠিক হয়েছে:**
 - Checkout page হবে (Cash on Delivery)।
 - Category ৭টা: Rice & Atta, Oil, Honey, Ghee, Lentils, Spices, Jaggery (গুড়)।
-- UI শুধু English-এ, product name বাংলায়। বাং/EN toggle নেই।
+- পুরো site English-এ, product name আর weight-ও। বাংলা নাম শুধু search-এ কাজ করে। বাং/EN toggle নেই।
 - Delivery charge আপাতত নমুনা দামে (`src/lib/delivery.ts`), free delivery বন্ধ।
 - Phone ও WhatsApp: `src/lib/site.ts`।
-- Home-এর ক্রম: Banner, Featured Categories, Best Selling, Our Impact, Popular Products, CTA, Testimonials, FAQ।
+- Home-এর ক্রম: Banner, Shop by Category, Best Selling, Popular Products (category অনুযায়ী row), CTA, Testimonials, FAQ।
 
 **বাকি:**
 

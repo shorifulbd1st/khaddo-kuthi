@@ -28,7 +28,7 @@ export function SearchDialog() {
       </DialogTrigger>
       {/* Pinned near the top so the phone keyboard does not cover it. */}
       <DialogContent className="top-4 translate-y-0 rounded-card p-5 sm:top-24 sm:max-w-lg sm:p-6">
-        <DialogTitle className="text-2xl font-bold text-brand-deep">
+        <DialogTitle className="text-2xl font-semibold text-brand-deep">
           Search products
         </DialogTitle>
         <DialogDescription className="sr-only">

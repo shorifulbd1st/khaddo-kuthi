@@ -69,7 +69,7 @@ export function FilterSheet({
         className="gap-0 rounded-t-card data-[side=bottom]:h-auto data-[side=bottom]:max-h-[85dvh]"
       >
         <SheetHeader className="border-b px-5 py-4">
-          <SheetTitle className="text-xl font-bold text-brand-deep">
+          <SheetTitle className="text-xl font-semibold text-brand-deep">
             Filters
           </SheetTitle>
           <SheetDescription className="sr-only">

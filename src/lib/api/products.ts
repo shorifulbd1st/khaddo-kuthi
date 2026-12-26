@@ -16,7 +16,7 @@ export async function getProduct(
   return (
     product && {
       ...product,
-      description: mockDescriptions[product.nameEn] ?? "",
+      description: mockDescriptions[product.name] ?? "",
       storage: mockStorage[product.category] ?? "",
     }
   );

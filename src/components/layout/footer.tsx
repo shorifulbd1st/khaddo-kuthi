@@ -25,7 +25,7 @@ function FooterLinks({
 }) {
   return (
     <nav aria-label={title}>
-      <h2 className="mb-2 text-xl font-bold">{title}</h2>
+      <h2 className="mb-2 text-xl font-semibold">{title}</h2>
       <ul>
         {links.map(({ label, href }) => (
           <li key={href}>
@@ -91,7 +91,7 @@ export async function Footer() {
           />
 
           <div className="col-span-2 md:col-span-1">
-            <h2 className="mb-2 text-xl font-bold">Stay Connected</h2>
+            <h2 className="mb-2 text-xl font-semibold">Stay Connected</h2>
             <p className="mb-3 leading-relaxed text-[#edf6e6]">
               Get updates on new products, special offers and natural food tips.
             </p>

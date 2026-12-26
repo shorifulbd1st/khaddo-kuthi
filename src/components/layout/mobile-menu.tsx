@@ -51,7 +51,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
         }}
       >
         <SheetHeader className="border-b px-5 py-4">
-          <SheetTitle className="text-xl font-bold text-brand-deep">
+          <SheetTitle className="text-xl font-semibold text-brand-deep">
             Menu
           </SheetTitle>
           <SheetDescription className="sr-only">
@@ -79,7 +79,7 @@ export function MobileMenu({ categories }: { categories: Category[] }) {
             ))}
           </ul>
 
-          <h2 className="mt-4 border-t px-3 pt-4 pb-1 font-sans text-xs font-bold tracking-wider text-brand uppercase">
+          <h2 className="mt-4 border-t px-3 pt-4 pb-1 font-sans text-xs font-semibold tracking-wider text-brand uppercase">
             Shop by category
           </h2>
           <ul>

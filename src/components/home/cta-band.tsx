@@ -37,7 +37,7 @@ export function CtaBand() {
           className="pointer-events-none absolute -right-10 -bottom-9 -z-10 h-auto w-28 -scale-x-100 rotate-15 sm:w-42"
         />
         <div>
-          <h2 className="text-3xl font-bold text-balance sm:text-4xl">
+          <h2 className="text-3xl font-semibold text-balance sm:text-4xl">
             Bring Pure Nature to Your Table
           </h2>
           <p className="mt-2 text-[#e6f1dc]">

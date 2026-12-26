@@ -18,7 +18,7 @@ export function RelatedProducts({
       </p>
       <h2
         id="related-title"
-        className="mt-1 mb-5 text-3xl font-bold text-brand-deep sm:text-4xl"
+        className="mt-1 mb-5 text-3xl font-semibold text-brand-deep sm:text-4xl"
       >
         More from our pantry
       </h2>

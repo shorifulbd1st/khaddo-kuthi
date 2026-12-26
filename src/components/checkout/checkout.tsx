@@ -83,7 +83,7 @@ function Field({
 
 function StepTitle({ step, children }: { step: number; children: ReactNode }) {
   return (
-    <h2 className="flex items-center gap-3 text-xl font-bold text-brand-deep">
+    <h2 className="flex items-center gap-3 text-xl font-semibold text-brand-deep">
       <span className="grid size-7 shrink-0 place-items-center rounded-full bg-accent font-sans text-sm">
         {step}
       </span>
@@ -155,7 +155,7 @@ function CheckoutForm({
   if (lines.length === 0) {
     return (
       <div className="py-24 text-center">
-        <h2 className="text-2xl font-bold text-brand-deep">Your bag is empty</h2>
+        <h2 className="text-2xl font-semibold text-brand-deep">Your bag is empty</h2>
         <p className="mt-2 mb-5 text-muted-foreground">
           Add a product first, then come back to check out.
         </p>

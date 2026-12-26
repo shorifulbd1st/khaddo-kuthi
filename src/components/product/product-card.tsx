@@ -3,12 +3,12 @@ import Link from "next/link";
 import {
   discountPercent,
   formatPrice,
+  fullName,
   photoFit,
   productHref,
 } from "@/lib/product";
 import type { Product } from "@/types";
 import { AddToBag } from "./add-to-bag";
-import { BuyNow } from "./buy-now";
 
 function badgeText(product: Product) {
   if (product.availability === "out-of-stock") return "Out of stock";
@@ -22,18 +22,16 @@ export function ProductCard({
   product,
   categoryName,
   preload = false,
-  buyNow = false,
 }: {
   product: Product;
   categoryName: string;
   preload?: boolean;
-  buyNow?: boolean;
 }) {
   const badge = badgeText(product);
   const discount = discountPercent(product);
 
   return (
-    <article className="group relative flex h-full flex-col rounded-[18px] border bg-card p-1.5 shadow-card transition-shadow hover:shadow-[0_8px_24px_#233c111f] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+    <article className="group relative flex h-full flex-col rounded-[18px] bg-card p-1.5 ring-1 ring-[#123c190f] ring-inset transition-shadow hover:shadow-[0_10px_28px_#233c111a] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
       <div className="relative aspect-square overflow-hidden rounded-[13px] bg-[#f1f5e6]">
         <Image
           src={product.image}
@@ -54,22 +52,15 @@ export function ProductCard({
         <p className="truncate text-[11px] font-semibold tracking-wider text-brand uppercase">
           {categoryName}
         </p>
-        <h2
-          lang="bn"
-          className="mt-1 font-sans text-[15px] leading-normal font-semibold sm:text-base sm:leading-normal"
-        >
+        <h3 className="mt-1 font-sans text-[15px] leading-snug font-semibold text-pretty">
           {/* The link covers the whole card; the bag button sits above it. */}
           <Link
             href={productHref(product.slug)}
             className="outline-none after:absolute after:inset-0 after:rounded-[18px]"
           >
-            <span className="line-clamp-2">{product.name}</span>{" "}
-            {/* On its own line so a long name can never cut it off. */}
-            <span className="block text-sm font-normal text-muted-foreground">
-              {product.size}
-            </span>
+            {fullName(product)}
           </Link>
-        </h2>
+        </h3>
         <p className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1.5 pb-2.5">
           <span className="text-lg font-bold text-brand-deep">
             {formatPrice(product.price)}
@@ -86,9 +77,8 @@ export function ProductCard({
             </>
           )}
         </p>
-        <div className="relative z-10 space-y-2">
+        <div className="relative z-10">
           <AddToBag product={product} />
-          {buyNow && <BuyNow product={product} />}
         </div>
       </div>
     </article>

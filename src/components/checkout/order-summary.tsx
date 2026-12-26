@@ -55,7 +55,7 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
         className={cn("max-lg:mt-3 lg:block", !expanded && "hidden")}
       >
         <div className="hidden items-center justify-between lg:flex">
-          <h2 className="text-xl font-bold text-brand-deep">Your order</h2>
+          <h2 className="text-xl font-semibold text-brand-deep">Your order</h2>
           <span className="rounded-full bg-accent px-3 py-1 text-xs font-medium">
             {items}
           </span>
@@ -85,7 +85,7 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
                 </button>
               </div>
               <div className="min-w-0 flex-1">
-                <p lang="bn" className="text-[15px] leading-snug font-semibold">
+                <p className="text-[15px] leading-snug font-semibold">
                   {fullName(line)}
                 </p>
                 <p className="text-[13px] text-muted-foreground">
@@ -129,7 +129,7 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
             <dt className="text-base font-semibold">
               {delivery === null ? "Total before delivery" : "Total"}
             </dt>
-            <dd className="font-heading text-2xl font-bold text-brand lining-nums">
+            <dd className="font-heading text-2xl font-semibold text-brand lining-nums">
               {total}
             </dd>
           </div>

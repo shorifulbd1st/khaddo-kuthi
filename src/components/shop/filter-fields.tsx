@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import {
   availabilityOptions,
   countMatches,
@@ -42,12 +43,19 @@ export function FilterFields({
           key={value}
           className="clear-both flex min-h-11 cursor-pointer items-center gap-3 text-[15px] hover:text-brand lg:min-h-8.5 lg:text-sm"
         >
-          <input
-            type="checkbox"
-            checked={filters[group].includes(value)}
-            onChange={() => onToggle(group, value)}
-            className="size-4.5 shrink-0 cursor-pointer accent-brand outline-none focus-visible:ring-3 focus-visible:ring-ring"
-          />
+          <span className="relative grid size-4.5 shrink-0 place-items-center">
+            <input
+              type="checkbox"
+              checked={filters[group].includes(value)}
+              onChange={() => onToggle(group, value)}
+              className="peer absolute inset-0 cursor-pointer appearance-none rounded-[5px] border border-[#7f8f7a] bg-white transition-colors outline-none hover:border-brand checked:border-brand checked:bg-brand focus-visible:ring-3 focus-visible:ring-ring"
+            />
+            <Check
+              aria-hidden="true"
+              strokeWidth={3}
+              className="pointer-events-none relative size-3 scale-50 text-white opacity-0 transition duration-150 peer-checked:scale-100 peer-checked:opacity-100"
+            />
+          </span>
           {label}
           <span className="ml-auto text-xs text-muted-foreground tabular-nums">
             {countMatches(products, group, value)}

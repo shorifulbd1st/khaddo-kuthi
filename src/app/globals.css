@@ -9,7 +9,7 @@
   --color-foreground: var(--foreground);
   /* Hind Siliguri comes second so Bengali text falls through to it. */
   --font-sans: var(--font-inter), var(--font-bengali), sans-serif;
-  --font-heading: var(--font-playfair), var(--font-bengali), serif;
+  --font-heading: var(--font-geist), var(--font-bengali), sans-serif;
 
   /* Khaddo Kuthi brand */
   --color-brand: #205e13;
@@ -140,14 +140,14 @@
   h1,
   h2,
   h3 {
-    @apply font-heading;
+    @apply font-heading tracking-tight;
   }
 }
 
 @layer components {
   /* Two identical halves, so moving by one half loops without a jump. */
   .marquee-track {
-    animation: marquee 45s linear infinite;
+    animation: marquee 110s linear infinite;
   }
   .marquee:hover .marquee-track,
   .marquee:focus-within .marquee-track {

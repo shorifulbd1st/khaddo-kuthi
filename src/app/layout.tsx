@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Inter, Playfair_Display } from "next/font/google";
+import { Geist, Hind_Siliguri, Inter } from "next/font/google";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { CartTab } from "@/components/cart/cart-tab";
 import { Footer } from "@/components/layout/footer";
@@ -9,12 +9,9 @@ import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-});
+const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 
-// Inter and Playfair have no Bengali glyphs; product names use this one.
+// Inter and Geist have no Bengali glyphs, such as the ৳ sign.
 const bengali = Hind_Siliguri({
   variable: "--font-bengali",
   subsets: ["bengali"],
@@ -34,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${playfair.variable} ${bengali.variable} h-full antialiased`}
+      className={`${inter.variable} ${geist.variable} ${bengali.variable} h-full antialiased`}
     >
       <body className="isolate flex min-h-full flex-col">
         <Header />

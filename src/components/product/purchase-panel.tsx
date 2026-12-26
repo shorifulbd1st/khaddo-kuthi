@@ -139,7 +139,7 @@ export function PurchasePanel({ product }: { product: Product }) {
         )}
       >
         <div className="min-w-0">
-          <p lang="bn" className="truncate text-sm">
+          <p className="truncate text-sm">
             {fullName(product)}
           </p>
           <p className="font-bold text-brand-deep">{total}</p>

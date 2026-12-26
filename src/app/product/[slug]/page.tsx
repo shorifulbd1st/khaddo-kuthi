@@ -102,7 +102,7 @@ export default async function ProductPage({
               </Link>
             </li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" lang="bn" className="text-foreground">
+            <li aria-current="page" className="text-foreground">
               {fullName(product)}
             </li>
           </ol>
@@ -110,7 +110,8 @@ export default async function ProductPage({
 
         <div
           data-product
-          className="mt-5 grid items-start gap-7 md:grid-cols-2 lg:grid-cols-[5fr_6fr] lg:gap-12">
+          className="mt-5 grid items-start gap-7 md:grid-cols-2 lg:grid-cols-[5fr_6fr] lg:gap-12"
+        >
           <div className="group relative aspect-square overflow-hidden rounded-card bg-white shadow-card md:sticky md:top-[calc(var(--header-height)+0.5rem)]">
             <Image
               src={product.image}
@@ -138,13 +139,12 @@ export default async function ProductPage({
             </div>
 
             <h1
-              lang="bn"
               className="mt-3 text-3xl leading-snug font-semibold text-brand-deep sm:text-4xl sm:leading-snug"
             >
               {fullName(product)}
             </h1>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-3">
-              <span className="font-heading text-3xl font-bold text-brand lining-nums">
+              <span className="font-heading text-3xl font-semibold text-brand lining-nums">
                 {formatPrice(product.price)}
               </span>
               {discount > 0 && product.oldPrice && (
@@ -172,7 +172,6 @@ export default async function ProductPage({
                       <li key={slug}>
                         <Link
                           href={productHref(slug)}
-                          lang="bn"
                           scroll={false}
                           aria-current={current ? "page" : undefined}
                           className={cn(
@@ -225,7 +224,7 @@ export default async function ProductPage({
 
             <div className="mt-2.5">
               <Accordion
-                name={`info-${product.slug}`}
+                key={product.slug}
                 firstOpen
                 items={[
                   { title: "How to store", text: product.storage },

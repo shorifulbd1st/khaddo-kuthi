@@ -6,7 +6,6 @@ import { useSearchParams } from "next/navigation";
 import { ProductCard } from "@/components/product/product-card";
 import { ProductGrid } from "@/components/product/product-grid";
 import { Button } from "@/components/ui/button";
-import { SHOP_PATH } from "@/lib/navigation";
 import {
   availabilityOptions,
   countFilters,
@@ -67,9 +66,6 @@ export function Shop({
   const results = filterProducts(products, categories, state);
   const visible = results.slice(0, limit);
   const categoryNames = new Map(categories.map((c) => [c.slug, c.name]));
-  const title =
-    (filters.cat.length === 1 && categoryNames.get(filters.cat[0])) ||
-    "All products";
 
   const labels: Record<FilterGroup, { value: string; label: string }[]> = {
     cat: categories.map(({ slug, name }) => ({ value: slug, label: name })),
@@ -92,68 +88,19 @@ export function Shop({
             </Link>
           </li>
           <li aria-hidden="true">/</li>
-          {title !== "All products" && (
-            <>
-              <li>
-                <Link href={SHOP_PATH} className="hover:text-brand">
-                  All products
-                </Link>
-              </li>
-              <li aria-hidden="true">/</li>
-            </>
-          )}
           <li aria-current="page" className="text-foreground">
-            {title}
+            All products
           </li>
         </ol>
       </nav>
-      <h1 className="mt-3 text-3xl font-bold text-brand-deep sm:text-4xl">
-        {title}
+      <h1 className="mt-3 text-3xl font-semibold text-brand-deep sm:text-4xl">
+        All products
       </h1>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3 border-b pb-4">
-        <ShopSearch
-          query={query}
-          onSearch={(q) => updateUrl({ q }, "replace")}
-        />
-        <FilterSheet
-          products={products}
-          categories={categories}
-          filters={filters}
-          countResults={(draft) =>
-            filterProducts(products, categories, { ...state, filters: draft })
-              .length
-          }
-          onApply={setFilters}
-        />
-        <div className="relative ml-auto max-w-44 min-w-0 flex-1 sm:max-w-none sm:flex-none">
-          <ArrowUpDown
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
-          />
-          <select
-            aria-label="Sort products"
-            value={sort}
-            onChange={(event) =>
-              updateUrl({
-                sort: event.target.value === "popular" ? "" : event.target.value,
-              })
-            }
-            className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border bg-white pr-4 pl-10 text-base font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
-          >
-            {sortOptions.map(({ value, label }) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="mt-5 gap-8 lg:grid lg:grid-cols-[210px_1fr] xl:gap-10">
+      <div className="mt-6 gap-8 lg:grid lg:grid-cols-[210px_1fr] xl:gap-10">
         <aside aria-label="Filters" className="hidden lg:block">
           <div className="sticky top-(--header-height) -ml-1 max-h-[calc(100dvh-var(--header-height))] overflow-y-auto pr-2 pb-4 pl-1">
-            <div className="flex h-9 items-center justify-between border-b pb-2">
+            <div className="flex h-11 items-center justify-between border-b">
               <h2 className="font-sans font-semibold">Filters</h2>
               {countFilters(filters) > 0 && (
                 <button
@@ -177,11 +124,51 @@ export function Shop({
         </aside>
 
         <section aria-label="Products" className="min-w-0">
-          <div className="mb-4 flex min-h-9 flex-wrap items-center gap-2">
-            <p role="status" className="mr-2 text-sm text-muted-foreground">
+          <div className="flex flex-col-reverse gap-3 lg:flex-row lg:items-center">
+            <p role="status" className="shrink-0 text-sm text-muted-foreground">
               {results.length} {results.length === 1 ? "product" : "products"}
               {query && ` for “${query}”`}
             </p>
+            <div className="flex flex-wrap items-center gap-2.5 lg:ml-auto lg:flex-nowrap">
+              <ShopSearch
+                query={query}
+                onSearch={(q) => updateUrl({ q }, "replace")}
+              />
+              <FilterSheet
+                products={products}
+                categories={categories}
+                filters={filters}
+                countResults={(draft) =>
+                  filterProducts(products, categories, { ...state, filters: draft })
+                    .length
+                }
+                onApply={setFilters}
+              />
+              <div className="relative ml-auto max-w-44 min-w-0 flex-1 sm:max-w-none sm:flex-none">
+                <ArrowUpDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2"
+                />
+                <select
+                  aria-label="Sort products"
+                  value={sort}
+                  onChange={(event) =>
+                    updateUrl({
+                      sort: event.target.value === "popular" ? "" : event.target.value,
+                    })
+                  }
+                  className="h-11 w-full cursor-pointer appearance-none truncate rounded-full border bg-white pr-4 pl-10 text-base font-medium outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
+                >
+                  {sortOptions.map(({ value, label }) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+          <div className="mt-3 mb-4 flex flex-wrap items-center gap-2 empty:mt-0">
             {chips.map(({ group, value, label }) => (
               <button
                 key={`${group}-${value}`}
@@ -198,7 +185,7 @@ export function Shop({
 
           {results.length === 0 ? (
             <div className="rounded-card border border-dashed px-6 py-16 text-center">
-              <h2 className="text-2xl font-bold text-brand-deep">
+              <h2 className="text-2xl font-semibold text-brand-deep">
                 No products match
               </h2>
               <p className="mt-2 mb-5 text-muted-foreground">

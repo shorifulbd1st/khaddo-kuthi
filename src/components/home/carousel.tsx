@@ -1,10 +1,18 @@
 "use client";
 
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const arrowClass =
   "absolute top-[38%] z-20 hidden size-11 cursor-pointer place-items-center rounded-full border bg-white text-brand-deep shadow-card transition outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring disabled:invisible lg:grid";
+
+const headArrowClass =
+  "grid size-9 cursor-pointer place-items-center rounded-full border border-[#cfd9c4] bg-white text-brand-deep transition-colors outline-none hover:border-brand-deep focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-default disabled:opacity-40 disabled:hover:border-[#cfd9c4]";
+
+/** Item width for product rows: five in a row on desktop. */
+export const carouselItem =
+  "w-[46%] min-w-38 shrink-0 snap-start sm:w-[31%] lg:w-[calc((100%-2.5rem)/5)]";
 
 const AUTO_PLAY_MS = 3500;
 
@@ -20,12 +28,19 @@ function stepOf(list: HTMLUListElement) {
 /** Swipes natively; the arrows are for desktop. Children are list items. */
 export function Carousel({
   label,
+  heading,
+  text,
+  link,
   itemName = "products",
   autoPlay = false,
   dots = false,
   children,
 }: {
   label: string;
+  /** Puts a title on the left, with the link and arrows on the right. */
+  heading?: ReactNode;
+  text?: string;
+  link?: { label: string; href: string };
   itemName?: string;
   autoPlay?: boolean;
   dots?: boolean;
@@ -113,31 +128,78 @@ export function Carousel({
       onTouchMove={touch}
       onTouchEnd={touch}
     >
-      <button
-        type="button"
-        aria-label={`Previous ${itemName}`}
-        disabled={edges.start}
-        onClick={() => move(-1)}
-        className={`${arrowClass} -left-5`}
-      >
-        <ChevronLeft className="size-5" />
-      </button>
+      {heading ? (
+        <div className="mb-3 flex items-end justify-between gap-4 sm:mb-4">
+          <div>
+            {heading}
+            {text && (
+              <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+            )}
+          </div>
+          <div className="flex shrink-0 items-center gap-4">
+            {link && (
+              <Link
+                href={link.href}
+                aria-label={`${link.label}: ${label}`}
+                className="inline-flex items-center gap-1.5 border-b border-brand-deep pb-0.5 text-sm font-medium text-brand-deep outline-none hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
+              >
+                {link.label}
+                <ArrowRight aria-hidden="true" className="size-3.5" />
+              </Link>
+            )}
+            {!(edges.start && edges.end) && (
+              <div className="hidden gap-2 lg:flex">
+                <button
+                  type="button"
+                  aria-label={`Previous ${itemName}`}
+                  disabled={edges.start}
+                  onClick={() => move(-1)}
+                  className={headArrowClass}
+                >
+                  <ArrowLeft className="size-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Next ${itemName}`}
+                  disabled={edges.end}
+                  onClick={() => move(1)}
+                  className={headArrowClass}
+                >
+                  <ArrowRight className="size-4" />
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          aria-label={`Previous ${itemName}`}
+          disabled={edges.start}
+          onClick={() => move(-1)}
+          className={`${arrowClass} -left-5`}
+        >
+          <ChevronLeft className="size-5" />
+        </button>
+      )}
       <ul
         ref={ref}
         aria-label={label}
-        className="flex snap-x [scrollbar-width:none] gap-3 overflow-x-auto pt-1 pb-4 max-lg:page-bleed sm:gap-4"
+        className={`flex snap-x [scrollbar-width:none] overflow-x-auto pt-1 pb-4 max-lg:page-bleed ${heading ? "gap-2.5" : "gap-3 sm:gap-4"}`}
       >
         {children}
       </ul>
-      <button
-        type="button"
-        aria-label={`Next ${itemName}`}
-        disabled={edges.end}
-        onClick={() => move(1)}
-        className={`${arrowClass} -right-5`}
-      >
-        <ChevronRight className="size-5" />
-      </button>
+      {!heading && (
+        <button
+          type="button"
+          aria-label={`Next ${itemName}`}
+          disabled={edges.end}
+          onClick={() => move(1)}
+          className={`${arrowClass} -right-5`}
+        >
+          <ChevronRight className="size-5" />
+        </button>
+      )}
       {dots && page.count > 1 && (
         <div className="flex justify-center gap-1">
           {Array.from({ length: page.count }, (_, index) => (

@@ -17,7 +17,7 @@ export function Banner() {
       <Link
         href={SHOP_PATH}
         aria-label="Shop all products"
-        className="block overflow-hidden rounded-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring sm:rounded-[28px]"
+        className="mx-auto block w-4/5 overflow-hidden rounded-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring sm:rounded-[28px]"
       >
         {/* Cropped from the top only, so the badges below cover just the table edge. */}
         <Image
@@ -26,11 +26,11 @@ export function Banner() {
           width={1672}
           height={941}
           preload
-          sizes="(min-width: 1344px) 1280px, 100vw"
+          sizes="(min-width: 1344px) 1024px, 80vw"
           className="aspect-video h-auto w-full object-cover object-bottom sm:aspect-2/1 lg:aspect-[64/29]"
         />
       </Link>
-      <ul className="relative mx-2 -mt-4 grid grid-cols-2 gap-y-2 rounded-card border bg-[#f5f8e5] px-2 py-3 shadow-card sm:-mt-7 md:grid-cols-4 lg:mx-10">
+      <ul className="relative mx-auto -mt-4 grid max-w-md grid-cols-2 gap-y-2 rounded-card border bg-[#f5f8e5] px-2 py-3 shadow-card sm:-mt-7 md:max-w-none md:grid-cols-4 lg:w-[74%]">
         {badges.map(({ icon: Icon, text }) => (
           <li
             key={text}

@@ -110,7 +110,7 @@ export function filterProducts(
     const text = [
       product.name,
       product.size,
-      product.nameEn,
+      product.nameBn,
       categoryNames.get(product.category),
     ]
       .join(" ")

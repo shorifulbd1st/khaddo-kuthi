@@ -70,7 +70,7 @@ export function Faq() {
         text="Have questions? We’re here to help."
       />
       <div className="relative mx-auto max-w-3xl">
-        <Accordion name="faq" items={questions} />
+        <Accordion items={questions} />
       </div>
     </Section>
   );

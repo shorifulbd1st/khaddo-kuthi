@@ -1,6 +1,7 @@
 export type Category = {
   slug: string;
   name: string;
+  image: string; // square photo
 };
 
 export type Availability = "in-stock" | "pre-order" | "out-of-stock";
@@ -9,9 +10,9 @@ export type Availability = "in-stock" | "pre-order" | "out-of-stock";
 export type Product = {
   id: number; // higher means newer
   slug: string;
-  name: string; // Bangla
-  size: string; // Bangla, e.g. ৫০০ গ্রাম
-  nameEn: string; // only used for search
+  name: string; // English
+  nameBn: string; // Bangla, only used for search
+  size: string; // e.g. 500 g
   category: string; // Category.slug
   price: number; // taka
   oldPrice?: number;

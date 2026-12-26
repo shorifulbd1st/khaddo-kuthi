@@ -108,7 +108,6 @@ export function CartDrawer() {
                     <SheetClose asChild>
                       <Link
                         href={productHref(line.slug)}
-                        lang="bn"
                         className="rounded-sm text-[15px] leading-snug font-semibold outline-none hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
                       >
                         {fullName(line)}
@@ -149,7 +148,7 @@ export function CartDrawer() {
           {removed && (
             <div className="flex items-center justify-between gap-3 bg-accent px-4 py-2 sm:px-5">
               <span className="min-w-0 truncate">
-                Removed <span lang="bn">{fullName(removed)}</span>
+                Removed <span>{fullName(removed)}</span>
               </span>
               <button
                 type="button"

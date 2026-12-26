@@ -5,7 +5,7 @@ export function formatPrice(taka: number) {
 }
 
 export function fullName(product: Pick<Product, "name" | "size">) {
-  // Non-breaking spaces keep "৫০০ গ্রাম" on one line.
+  // Non-breaking spaces keep "500 g" on one line.
   return `${product.name} ${product.size.replaceAll(" ", "\u00a0")}`;
 }
 

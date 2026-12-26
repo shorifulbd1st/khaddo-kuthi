@@ -1,44 +1,44 @@
-// Sample copy, written for development. Descriptions are keyed by Product.nameEn
+// Sample copy, written for development. Descriptions are keyed by Product.name
 // because every pack size of an item shares one text.
 export const mockDescriptions: Record<string, string> = {
-  "Chinigura aromatic rice":
+  "Chinigura Aromatic Rice":
     "Aromatic, wholesome Chinigura rice for polao, payesh and everyday meals.",
-  "Pure mustard oil":
+  "Pure Mustard Oil":
     "Traditional mustard oil with a distinctive aroma and taste.",
-  "Raw honey": "A golden touch of sweetness for your everyday table.",
-  "Pure ghee": "Golden ghee with a rich aroma for rice, polao and sweets.",
-  "Mosur dal red lentils":
+  "Raw Honey": "A golden touch of sweetness for your everyday table.",
+  "Pure Ghee": "Golden ghee with a rich aroma for rice, polao and sweets.",
+  "Red Lentils (Mosur Dal)":
     "Red lentils that cook quickly into a comforting everyday dal.",
-  "Traditional spice mix": "A blend of familiar spices for everyday curries.",
-  "Black cumin flower honey":
+  "Traditional Spice Mix": "A blend of familiar spices for everyday curries.",
+  "Black Cumin Flower Honey":
     "Dark, full-bodied honey from black cumin blossom. Lovely in warm water, over toast or straight from the spoon.",
-  "Lychee flower honey":
+  "Lychee Flower Honey":
     "Light, fragrant honey from the lychee season with a soft, fruity sweetness.",
-  "Village cow ghee":
+  "Village Cow Ghee":
     "Golden, grainy ghee with a deep aroma. A spoonful lifts plain rice, khichuri, polao and sweets.",
-  "Deshi mustard oil":
+  "Deshi Mustard Oil":
     "Mustard oil with the familiar sharp aroma, for bhorta, pickles and everyday cooking.",
-  "House mix masala":
+  "House Mix Masala":
     "A ready blend of everyday spices that brings colour and aroma to curries with a single spoon.",
-  "Turmeric powder":
+  "Turmeric Powder":
     "Ground turmeric with a warm golden colour and an earthy aroma for daily cooking.",
-  "Chilli powder":
+  "Chilli Powder":
     "Bright red ground chilli that adds colour and heat to curries, bhorta and marinades.",
-  "Coriander powder":
+  "Coriander Powder":
     "Ground coriander with a mild, citrusy aroma that rounds out curries and dal.",
-  "Black cumin seeds":
+  "Black Cumin Seeds":
     "Whole black cumin seeds for tempering, breads, pickles and bhorta.",
-  "Lokkhi Digha red rice":
+  "Lokkhi Digha Red Rice":
     "Traditional Lokkhi Digha red rice with a nutty taste and a pleasantly firm bite.",
-  "Red wheat atta":
+  "Red Wheat Atta":
     "Wholesome red wheat flour for soft ruti and porota with a full, nutty flavour.",
-  "Red lentils":
+  "Deshi Red Lentils":
     "Deshi masoor dal that cooks quickly into a smooth, comforting everyday dal.",
-  "Black rice":
+  "Black Rice":
     "Deep purple-black rice with a nutty flavour and a slightly chewy bite.",
-  "Patali date jaggery":
+  "Patali Date Jaggery":
     "Solid date-palm jaggery with a smoky caramel sweetness, made for pitha and payesh.",
-  "Liquid jhola gur":
+  "Liquid Date Jaggery":
     "Pourable date-palm jaggery for pitha, chira, muri and warm ruti.",
 };
 
