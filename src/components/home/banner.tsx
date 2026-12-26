@@ -17,7 +17,7 @@ export function Banner() {
       <Link
         href={SHOP_PATH}
         aria-label="Shop all products"
-        className="mx-auto block w-[80vw] max-w-full overflow-hidden rounded-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring sm:rounded-[28px]"
+        className="mx-auto block w-full max-w-full lg:w-[80vw] overflow-hidden rounded-card shadow-card outline-none focus-visible:ring-3 focus-visible:ring-ring sm:rounded-[28px]"
       >
         {/* Cropped from the top only, so the badges below cover just the table edge. */}
         <Image
@@ -26,7 +26,7 @@ export function Banner() {
           width={1672}
           height={941}
           preload
-          sizes="(min-width: 1600px) 1280px, 80vw"
+          sizes="(min-width: 1600px) 1280px, (min-width: 64rem) 80vw, 100vw"
           className="aspect-video h-auto w-full object-cover object-bottom sm:aspect-2/1 lg:aspect-[64/29]"
         />
       </Link>
