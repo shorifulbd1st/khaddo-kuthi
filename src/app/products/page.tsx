@@ -1,3 +1,6 @@
+
+
+
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Shop } from "@/components/shop/shop";
