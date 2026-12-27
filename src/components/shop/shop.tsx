@@ -208,7 +208,7 @@ export function Shop({
             <>
               <ProductGrid>
                 {visible.map((product, index) => (
-                  <li key={product.slug}>
+                  <li key={product.slug} className="animate-in duration-200 fade-in">
                     <ProductCard
                       product={product}
                       categoryName={categoryNames.get(product.category) ?? ""}
