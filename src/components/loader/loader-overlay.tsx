@@ -64,9 +64,12 @@ export function LoaderOverlay({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!visible) return;
     const root = document.documentElement;
+    // Keeps the scrollbar's space, so the page under the loader does not jump.
+    if (window.innerWidth > root.clientWidth) root.style.scrollbarGutter = "stable";
     root.style.overflow = "hidden";
     return () => {
       root.style.overflow = "";
+      root.style.scrollbarGutter = "";
     };
   }, [visible]);
 
