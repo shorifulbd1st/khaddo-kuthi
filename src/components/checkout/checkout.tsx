@@ -14,7 +14,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { type FieldError, useForm, useWatch } from "react-hook-form";
-import { PolicyNotice } from "@/components/layout/policy-notice";
 import { createOrder, ORDERS_ARE_LIVE } from "@/lib/api/orders";
 import {
   cartSubtotal,
@@ -393,10 +392,19 @@ function CheckoutForm({
             ))}
           </ul>
           <p className="mt-4 text-center text-[13px] leading-relaxed text-muted-foreground">
-            By ordering you accept our{" "}
-            <PolicyNotice policy="Terms of Service" className="underline" />,{" "}
-            <PolicyNotice policy="Refund Policy" className="underline" /> and{" "}
-            <PolicyNotice policy="Privacy Policy" className="underline" />.
+            By placing an order you agree to our{" "}
+            <Link href="/terms-and-conditions" className="underline">
+              Terms
+            </Link>
+            ,{" "}
+            <Link href="/refund-policy" className="underline">
+              Refund
+            </Link>{" "}
+            &amp;{" "}
+            <Link href="/privacy-policy" className="underline">
+              Privacy Policy
+            </Link>
+            .
           </p>
         </form>
       </div>

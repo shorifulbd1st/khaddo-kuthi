@@ -2,15 +2,12 @@ import { ChevronRight, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { getCategories } from "@/lib/api/categories";
-import { categoryHref, footerLinks } from "@/lib/navigation";
+import { categoryHref, footerLinks, policyLinks } from "@/lib/navigation";
 import { PHONE, PHONE_HREF, whatsappHref } from "@/lib/site";
 import { Logo } from "./logo";
 import { NewsletterForm } from "./newsletter-form";
-import { PolicyNotice } from "./policy-notice";
 import { SocialIcons } from "./social-icons";
 import { WhatsAppIcon } from "./whatsapp-icon";
-
-const policies = ["Privacy Policy", "Terms of Service", "Refund Policy"];
 
 async function getYear() {
   "use cache";
@@ -129,12 +126,14 @@ export async function Footer() {
         <div className="flex flex-col items-center gap-x-6 gap-y-1 border-t border-white/20 pt-3 pb-20 text-center text-xs text-[#e8f1e2] md:flex-row md:justify-between md:pr-16 md:pb-3 min-[90rem]:pr-0">
           <p>© {year} Khaddo Kuthi. All rights reserved.</p>
           <ul className="flex flex-wrap justify-center gap-x-4">
-            {policies.map((policy) => (
-              <li key={policy}>
-                <PolicyNotice
-                  policy={policy}
-                  className="min-h-9 hover:text-[#b1dd43]"
-                />
+            {policyLinks.map(({ label, href }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="inline-flex min-h-9 items-center rounded-sm outline-none hover:text-[#b1dd43] focus-visible:ring-3 focus-visible:ring-ring"
+                >
+                  {label}
+                </Link>
               </li>
             ))}
           </ul>

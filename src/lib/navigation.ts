@@ -30,3 +30,9 @@ export function categoryHref(slug: string) {
 export function searchHref(query: string) {
   return `${SHOP_PATH}?q=${encodeURIComponent(query)}`;
 }
+
+export const policyLinks = [
+  { label: "Terms & Conditions", href: "/terms-and-conditions" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Refund Policy", href: "/refund-policy" },
+];

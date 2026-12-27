@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const instrument = Instrument_Sans({
@@ -22,6 +23,7 @@ const bengali = Anek_Bangla({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Khaddo Kuthi | Goodness from Our Land",
     template: "%s | Khaddo Kuthi",

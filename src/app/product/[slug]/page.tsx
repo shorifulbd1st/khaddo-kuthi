@@ -231,7 +231,7 @@ export default async function ProductPage({
                   { title: "How to store", text: product.storage },
                   {
                     title: "Delivery and returns",
-                    text: "We deliver to all 64 districts and you pay in cash when your order arrives. The delivery charge is shown at checkout. Our return policy will be published before launch.",
+                    text: "We deliver to all 64 districts and you pay in cash when your order arrives. The delivery charge is shown at checkout. If anything arrives damaged or wrong, tell us within 24 hours.",
                   },
                 ]}
               />
