@@ -1,10 +1,21 @@
 import { ProductCard } from "@/components/product/product-card";
 import type { Category, Product } from "@/types";
 
-/** Small categories share a shelf so that every row looks full. */
-const shelves = [
+/**
+ * Small categories share a shelf so that every row looks full.
+ * `limits` shows only the most popular items of each category.
+ */
+const shelves: {
+  title: string;
+  categories: string[];
+  limits?: Record<string, number>;
+}[] = [
   { title: "Honey", categories: ["honey"] },
-  { title: "Ghee and oil", categories: ["ghee", "oil"] },
+  {
+    title: "Ghee and oil",
+    categories: ["ghee", "oil"],
+    limits: { ghee: 2, oil: 3 },
+  },
   { title: "Spices", categories: ["spices"] },
   { title: "Rice and lentils", categories: ["rice", "lentils"] },
   { title: "Jaggery", categories: ["jaggery"] },
@@ -22,9 +33,16 @@ export function PopularProducts({
   return (
     <div className="space-y-10 sm:space-y-14">
       {shelves.map((shelf) => {
-        const items = products.filter(({ category }) =>
-          shelf.categories.includes(category),
-        );
+        const { limits } = shelf;
+        const items = limits
+          ? shelf.categories.flatMap((slug) =>
+              products
+                .filter(({ category }) => category === slug)
+                .slice(0, limits[slug]),
+            )
+          : products.filter(({ category }) =>
+              shelf.categories.includes(category),
+            );
         if (items.length === 0) return null;
         return (
           <div key={shelf.title}>
