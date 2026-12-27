@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { TopBar } from "@/components/layout/top-bar";
 import { WhatsAppButton } from "@/components/layout/whatsapp-button";
+import { BrandLoader } from "@/components/loader/brand-loader";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${instrument.variable} ${geist.variable} ${bengali.variable} h-full antialiased`}
     >
       <body className="isolate flex min-h-full flex-col">
+        <BrandLoader />
         <TopBar />
         <Header />
         {children}

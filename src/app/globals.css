@@ -194,3 +194,139 @@
     transform: translateY(12px);
   }
 }
+
+/* Brand loader. Only transform and opacity move. */
+.brand-loader {
+  --orbit-thumb-size: 34px;
+  --orbit-radius: 85px;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: #fff;
+  text-align: center;
+  touch-action: none;
+  transition:
+    opacity 0.35s ease,
+    visibility 0.35s;
+}
+.brand-loader[data-state="boot"] {
+  /* Leaves after 4 seconds even if no script ever runs. */
+  animation: loader-leave 0.35s ease 4s forwards;
+}
+.brand-loader[data-state="done"] {
+  visibility: hidden;
+  opacity: 0;
+}
+.brand-loader[data-state="done"] * {
+  animation: none;
+}
+.loader-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  /* The logo stays in the middle of the screen; the text hangs below. */
+  width: calc(2 * var(--orbit-radius) + var(--orbit-thumb-size));
+  aspect-ratio: 1;
+  margin-top: 2.25rem;
+}
+.loader-logo {
+  width: 76px;
+  height: auto;
+  animation: loader-pulse 1.8s ease-in-out infinite;
+}
+.loader-orbit {
+  position: absolute;
+  inset: 0;
+  animation: loader-spin 9s linear infinite;
+}
+.loader-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit-thumb-size);
+  height: var(--orbit-thumb-size);
+  margin: calc(var(--orbit-thumb-size) / -2) 0 0
+    calc(var(--orbit-thumb-size) / -2);
+  transform: rotate(var(--angle)) translateY(calc(-1 * var(--orbit-radius)))
+    rotate(calc(-1 * var(--angle)));
+}
+.loader-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 4px 12px #233c1126;
+  /* Turns against the orbit, so photos stay upright. */
+  animation: loader-spin 9s linear infinite reverse;
+}
+.loader-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.loader-dots span {
+  animation: loader-dot 1.2s ease-in-out infinite;
+}
+.loader-dots span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.loader-dots span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (width >= 40rem) {
+  .brand-loader {
+    --orbit-thumb-size: 44px;
+    --orbit-radius: 110px;
+  }
+  .loader-logo {
+    width: 100px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo,
+  .loader-orbit,
+  .loader-thumb,
+  .loader-dots span {
+    animation: none;
+  }
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loader-pulse {
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes loader-dot {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes loader-leave {
+  to {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
