@@ -435,6 +435,18 @@ export const mockProducts: Product[] = [
     availability: "pre-order",
   },
   {
+    id: 109,
+    slug: "khejurer-patali-gur-2kg",
+    name: "খাঁটি খেজুরের পাটালি গুড়",
+    nameEn: "Patali Date Jaggery",
+    size: "2 kg",
+    category: "jaggery",
+    price: 1540,
+    grams: 2000,
+    image: "/images/products/khejurer-patali-gur-1kg.webp",
+    availability: "pre-order",
+  },
+  {
     id: 20,
     slug: "khejurer-jhola-gur-500g",
     name: "খাঁটি খেজুরের ঝোলা গুড়",
