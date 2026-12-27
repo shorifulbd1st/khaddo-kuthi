@@ -25,25 +25,25 @@ export function SocialIcons() {
     <ul className="flex gap-2.5">
       {icons.map(({ name, href, color, path }) => (
         <li key={name}>
+          {/* The link stays still and only its face lifts, so the pointer cannot slip off it. */}
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={name}
-            className="group relative grid size-10 place-items-center overflow-hidden rounded-full bg-[#f5f9ee] text-brand transition duration-300 ease-out outline-none hover:text-white hover:shadow-[0_6px_16px_#00000059] focus-visible:text-white focus-visible:ring-3 focus-visible:ring-ring motion-safe:hover:-translate-y-1"
+            className="group block size-10 rounded-full outline-none focus-visible:ring-3 focus-visible:ring-ring"
           >
-            {/* The brand colour fades in; a gradient cannot be animated directly. */}
-            <span
-              aria-hidden="true"
-              className={`absolute inset-0 opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 ${color}`}
-            />
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-              className="relative size-4.5 transition-transform duration-300 ease-out motion-safe:group-hover:scale-110"
-            >
-              <path d={path} fill="currentColor" fillRule="evenodd" />
-            </svg>
+            <span className="relative grid size-full place-items-center rounded-full bg-[#f5f9ee] text-brand transition duration-300 ease-out group-hover:text-white group-hover:shadow-[0_6px_16px_#00000059] group-focus-visible:text-white motion-safe:group-hover:-translate-y-1">
+              {/* One pixel larger, so the pale circle cannot show around the colour.
+                  The colour fades in; a gradient cannot be animated directly. */}
+              <span
+                aria-hidden="true"
+                className={`absolute -inset-px rounded-full opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100 group-focus-visible:opacity-100 ${color}`}
+              />
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="relative size-4.5">
+                <path d={path} fill="currentColor" fillRule="evenodd" />
+              </svg>
+            </span>
           </a>
         </li>
       ))}
