@@ -16,7 +16,7 @@ const shelves: {
     categories: ["ghee", "oil"],
     limits: { ghee: 2, oil: 3 },
   },
-  { title: "Spices", categories: ["spices"], limits: { spices: 5 } },
+  { title: "Spices", categories: ["spices"], limits: { spices: 10 } },
   {
     title: "Rice and lentils",
     categories: ["rice", "lentils"],
