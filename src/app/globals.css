@@ -8,7 +8,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   /* Hind Siliguri comes second so Bengali text falls through to it. */
-  --font-sans: var(--font-inter), var(--font-bengali), sans-serif;
+  --font-sans: var(--font-instrument), var(--font-bengali), sans-serif;
   --font-heading: var(--font-geist), var(--font-bengali), sans-serif;
 
   /* Khaddo Kuthi brand */
