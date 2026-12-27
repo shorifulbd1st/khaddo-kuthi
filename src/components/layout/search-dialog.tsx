@@ -48,9 +48,9 @@ export function SearchDialog() {
             enterKeyHint="search"
             aria-label="Search products"
             placeholder="Rice, honey, oil…"
-            className="h-11 min-w-0 flex-1 rounded-full border bg-white px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="h-11 min-w-0 flex-1 rounded-sm border bg-white px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
           />
-          <Button type="submit" className="h-11 rounded-full px-5">
+          <Button type="submit" className="h-11 rounded-sm px-5">
             Search
           </Button>
         </Form>

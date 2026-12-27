@@ -89,13 +89,13 @@ export function FilterSheet({
         <div className="flex gap-3 border-t px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <Button
             variant="outline"
-            className="h-11 flex-1 rounded-full"
+            className="h-11 flex-1 rounded-sm"
             onClick={() => setDraft(noFilters)}
           >
             Clear all
           </Button>
           <Button
-            className="h-11 flex-1 rounded-full"
+            className="h-11 flex-1 rounded-sm"
             onClick={() => {
               onApply(draft);
               setOpen(false);

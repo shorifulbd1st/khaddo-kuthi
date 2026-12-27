@@ -24,7 +24,7 @@ export function QtyStepper({
       role="group"
       aria-label={`Quantity of ${label}`}
       className={cn(
-        "flex h-11 items-center justify-between rounded-xl bg-brand-deep text-white",
+        "flex h-11 items-center justify-between rounded-sm bg-brand-deep text-white",
         className,
       )}
     >

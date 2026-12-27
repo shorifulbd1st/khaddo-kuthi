@@ -16,10 +16,10 @@ export default function NotFound() {
         The link may be old, or the product is no longer here.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
-        <Button asChild className="h-12 rounded-full px-6">
+        <Button asChild className="h-12 rounded-sm px-6">
           <Link href={SHOP_PATH}>Shop products</Link>
         </Button>
-        <Button asChild variant="outline" className="h-12 rounded-full px-6">
+        <Button asChild variant="outline" className="h-12 rounded-sm px-6">
           <Link href="/">Go home</Link>
         </Button>
       </div>

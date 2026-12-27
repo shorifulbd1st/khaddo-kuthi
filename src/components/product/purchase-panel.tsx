@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import type { Product } from "@/types";
 
 const primaryButton =
-  "flex cursor-pointer items-center justify-center gap-2 rounded-full bg-brand font-bold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring";
+  "flex cursor-pointer items-center justify-center gap-2 rounded-sm bg-brand font-bold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring";
 
 export function PurchasePanel({ product }: { product: Product }) {
   const router = useRouter();
@@ -64,7 +64,7 @@ export function PurchasePanel({ product }: { product: Product }) {
 
   if (product.availability === "out-of-stock") {
     return (
-      <p className="rounded-full bg-muted py-3 text-center font-semibold text-muted-foreground">
+      <p className="rounded-sm bg-muted py-3 text-center font-semibold text-muted-foreground">
         Out of stock
       </p>
     );
@@ -104,7 +104,7 @@ export function PurchasePanel({ product }: { product: Product }) {
             min={1}
             max={MAX_QTY}
             onChange={setChosenQty}
-            className="h-12 w-28 shrink-0 min-[360px]:w-32 rounded-full border bg-white text-foreground"
+            className="h-12 w-28 shrink-0 min-[360px]:w-32 rounded-sm border bg-white text-foreground"
           />
           <button
             type="button"
@@ -121,7 +121,7 @@ export function PurchasePanel({ product }: { product: Product }) {
             setQty(product, qty);
             router.push(CHECKOUT_PATH);
           }}
-          className="h-12 w-full cursor-pointer rounded-full border border-brand-deep font-semibold transition-colors outline-none hover:bg-brand-deep hover:text-white focus-visible:ring-3 focus-visible:ring-ring"
+          className="h-12 w-full cursor-pointer rounded-sm border border-brand-deep font-semibold transition-colors outline-none hover:bg-brand-deep hover:text-white focus-visible:ring-3 focus-visible:ring-ring"
         >
           Buy now
         </button>

@@ -200,7 +200,7 @@ export function Shop({
               <p className="mt-2 mb-5 text-muted-foreground">
                 Try another search, or clear the filters.
               </p>
-              <Button className="h-11 rounded-full px-6" onClick={clearAll}>
+              <Button className="h-11 rounded-sm px-6" onClick={clearAll}>
                 Show all products
               </Button>
             </div>
@@ -237,7 +237,7 @@ export function Shop({
                   {visible.length < results.length && (
                     <Button
                       variant="outline"
-                      className="h-11 w-full rounded-full border-brand-deep"
+                      className="h-11 w-full rounded-sm border-brand-deep"
                       onClick={() =>
                         updateUrl(
                           { show: String(visible.length + PAGE_SIZE) },

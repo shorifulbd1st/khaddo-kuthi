@@ -176,7 +176,7 @@ export default async function ProductPage({
                           scroll={false}
                           aria-current={current ? "page" : undefined}
                           className={cn(
-                            "flex min-h-11 items-center rounded-full border bg-white px-4.5 font-medium transition-colors outline-none hover:border-brand focus-visible:ring-3 focus-visible:ring-ring",
+                            "flex min-h-11 items-center rounded-sm border bg-white px-4.5 font-medium transition-colors outline-none hover:border-brand focus-visible:ring-3 focus-visible:ring-ring",
                             current &&
                               "border-brand bg-accent font-semibold text-brand-deep",
                           )}

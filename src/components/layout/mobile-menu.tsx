@@ -21,7 +21,7 @@ import { IconButton } from "./icon-button";
 import { WhatsAppIcon } from "./whatsapp-icon";
 
 const contactClass =
-  "flex h-11 items-center justify-center gap-2 rounded-full border border-brand font-semibold text-brand outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring";
+  "flex h-11 items-center justify-center gap-2 rounded-sm border border-brand font-semibold text-brand outline-none hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring";
 
 export function MobileMenu({ categories }: { categories: Category[] }) {
   const pathname = usePathname();

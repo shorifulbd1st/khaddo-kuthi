@@ -24,7 +24,7 @@ import { CHECKOUT_PATH, SHOP_PATH } from "@/lib/navigation";
 import { formatPrice, fullName, productHref } from "@/lib/product";
 
 const wideButton =
-  "flex h-12 items-center justify-center gap-2 rounded-full bg-brand-deep font-semibold text-white transition-colors outline-none hover:bg-brand focus-visible:ring-3 focus-visible:ring-ring";
+  "flex h-12 items-center justify-center gap-2 rounded-sm bg-brand-deep font-semibold text-white transition-colors outline-none hover:bg-brand focus-visible:ring-3 focus-visible:ring-ring";
 
 export function CartDrawer() {
   const { open, setOpen } = useCartDrawer();

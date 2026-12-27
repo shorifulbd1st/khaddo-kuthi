@@ -162,7 +162,7 @@ function CheckoutForm({
         </p>
         <Link
           href={SHOP_PATH}
-          className="inline-flex h-12 items-center rounded-full bg-brand px-7 font-semibold text-white outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring"
+          className="inline-flex h-12 items-center rounded-sm bg-brand px-7 font-semibold text-white outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring"
         >
           Shop now
         </Link>
@@ -326,7 +326,7 @@ function CheckoutForm({
             <button
               type="button"
               onClick={() => setNoteOpen(true)}
-              className="mt-4 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-dashed border-[#c9d3bd] px-4 text-sm outline-none hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
+              className="mt-4 flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border border-dashed border-[#c9d3bd] px-4 text-sm outline-none hover:border-brand hover:text-brand focus-visible:ring-3 focus-visible:ring-ring"
             >
               <Plus aria-hidden="true" className="size-3.5" />
               Anything we should know?
@@ -367,7 +367,7 @@ function CheckoutForm({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-brand font-bold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-wait disabled:opacity-70"
+              className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-sm bg-brand font-bold text-white transition-colors outline-none hover:bg-brand-deep focus-visible:ring-3 focus-visible:ring-ring disabled:cursor-wait disabled:opacity-70"
             >
               <ShieldCheck aria-hidden="true" className="size-4.5" />
               {isSubmitting

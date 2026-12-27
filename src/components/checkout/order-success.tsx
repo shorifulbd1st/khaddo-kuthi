@@ -11,7 +11,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
 
 const pill =
-  "flex h-12 items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
+  "flex h-12 items-center justify-center gap-2 rounded-sm px-6 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
 
 export function OrderSuccess() {
   const hydrated = useHydrated();

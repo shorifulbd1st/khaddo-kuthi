@@ -7,7 +7,7 @@ import { Section } from "./section";
 import { WhatsAppIcon } from "@/components/layout/whatsapp-icon";
 
 const pill =
-  "flex h-12 items-center justify-center gap-2 rounded-full px-5.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
+  "flex h-12 items-center justify-center gap-2 rounded-sm px-5.5 text-[15px] font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const outline = "border border-white/50 text-white hover:bg-white/15";
 
 export function CtaBand() {

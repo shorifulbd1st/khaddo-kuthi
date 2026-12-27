@@ -30,7 +30,7 @@ export function ProductCard({
 
   return (
     <article className="group relative flex h-full flex-col rounded-[10px] bg-card p-1.5 ring-1 ring-[#123c190f] ring-inset transition-shadow hover:shadow-[0_10px_28px_#233c111a] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
-      <div className="relative aspect-square overflow-hidden rounded-md bg-[#f1f5e6]">
+      <div className="relative aspect-square overflow-hidden rounded-[6px] bg-[#f1f5e6]">
         <Image
           src={product.image}
           alt=""

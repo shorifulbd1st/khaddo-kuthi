@@ -102,7 +102,7 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
                   min={1}
                   max={MAX_QTY}
                   onChange={(qty) => setQty(line, qty)}
-                  className="h-9 w-28 rounded-full bg-cream text-foreground"
+                  className="h-9 w-28 rounded-sm bg-cream text-foreground"
                 />
               </div>
             </li>
@@ -150,12 +150,12 @@ export function OrderSummary({ delivery }: { delivery: number | null }) {
                 autoComplete="off"
                 aria-label="Coupon code"
                 placeholder="Coupon code"
-                className="h-11 min-w-0 flex-1 rounded-full border bg-white px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
+                className="h-11 min-w-0 flex-1 rounded-sm border bg-white px-4 text-base outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 sm:text-sm"
               />
               <Button
                 type="submit"
                 variant="outline"
-                className="h-11 rounded-full px-5"
+                className="h-11 rounded-sm px-5"
               >
                 Apply
               </Button>

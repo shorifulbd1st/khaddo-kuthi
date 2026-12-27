@@ -10,7 +10,7 @@ import { useHydrated } from "@/lib/use-hydrated";
 import { normalizePhone } from "./checkout-schema";
 
 const pill =
-  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
+  "flex h-12 cursor-pointer items-center justify-center gap-2 rounded-sm px-6 font-semibold transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring";
 const fieldClass =
   "h-12 w-full rounded-xl border border-transparent bg-cream px-4 text-base outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 
