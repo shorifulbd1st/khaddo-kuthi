@@ -29,8 +29,8 @@ export function ProductCard({
   const discount = discountPercent(product);
 
   return (
-    <article className="group relative flex h-full flex-col rounded-[18px] bg-card p-1.5 ring-1 ring-[#123c190f] ring-inset transition-shadow hover:shadow-[0_10px_28px_#233c111a] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
-      <div className="relative aspect-square overflow-hidden rounded-[13px] bg-[#f1f5e6]">
+    <article className="group relative flex h-full flex-col rounded-[10px] bg-card p-1.5 ring-1 ring-[#123c190f] ring-inset transition-shadow hover:shadow-[0_10px_28px_#233c111a] has-[a:focus-visible]:ring-3 has-[a:focus-visible]:ring-ring">
+      <div className="relative aspect-square overflow-hidden rounded-md bg-[#f1f5e6]">
         <Image
           src={product.image}
           alt=""
@@ -65,7 +65,7 @@ export function ProductCard({
           {/* The link covers the whole card; the bag button sits above it. */}
           <Link
             href={productHref(product.slug)}
-            className="outline-none after:absolute after:inset-0 after:rounded-[18px]"
+            className="outline-none after:absolute after:inset-0 after:rounded-[10px]"
           >
             {fullName(product)}
           </Link>

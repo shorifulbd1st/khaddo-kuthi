@@ -17,7 +17,7 @@ export function ShopSkeleton() {
           {Array.from({ length: PAGE_SIZE }, (_, index) => (
             <li
               key={index}
-              className="h-80 rounded-[18px] border bg-secondary"
+              className="h-80 rounded-[10px] border bg-secondary"
             />
           ))}
         </ProductGrid>
