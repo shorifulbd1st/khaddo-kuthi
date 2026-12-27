@@ -16,8 +16,12 @@ const shelves: {
     categories: ["ghee", "oil"],
     limits: { ghee: 2, oil: 3 },
   },
-  { title: "Spices", categories: ["spices"] },
-  { title: "Rice and lentils", categories: ["rice", "lentils"] },
+  { title: "Spices", categories: ["spices"], limits: { spices: 5 } },
+  {
+    title: "Rice and lentils",
+    categories: ["rice", "lentils"],
+    limits: { rice: 3, lentils: 2 },
+  },
   { title: "Jaggery", categories: ["jaggery"] },
 ];
 
@@ -46,12 +50,9 @@ export function PopularProducts({
         if (items.length === 0) return null;
         return (
           <div key={shelf.title}>
-            <h3 className="text-2xl font-bold text-brand-deep sm:text-[26px]">
+            <h3 className="mb-3 text-2xl font-bold text-brand-deep sm:mb-4 sm:text-[26px]">
               {shelf.title}
             </h3>
-            <p className="mt-1 mb-3 text-sm text-muted-foreground sm:mb-4">
-              {items.length} products
-            </p>
             <ul
               aria-label={shelf.title}
               className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-5"
